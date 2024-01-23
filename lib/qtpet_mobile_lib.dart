@@ -5,3 +5,4 @@ export 'widget/onboarding.dart';
 export 'model/welcome_model.dart';
 export 'constant/color.dart';
 export 'constant/custom_button.dart';
+export 'widget/background_widget.dart';
