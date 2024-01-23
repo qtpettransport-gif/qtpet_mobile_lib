@@ -25,6 +25,7 @@ Widget onBoardingWidget({
   Function()? onLogin,
   required String loginText,
   TextStyle? loginButtonStyle,
+  TextStyle? nextButtonStyle,
 }) {
   return Scaffold(
     body: ScrollConfiguration(
@@ -54,6 +55,7 @@ Widget onBoardingWidget({
       onLogin,
       loginText,
       loginButtonStyle,
+   nextButtonStyle,
     ),
   );
 }
@@ -128,6 +130,7 @@ Widget bottomWidget(
   Function()? onLogin,
   String loginText,
   TextStyle? loginButtonStyle,
+    TextStyle? nextButtonStyle,
 ) {
   return Container(
     padding: const EdgeInsets.all(20.0),
@@ -141,6 +144,7 @@ Widget bottomWidget(
         nextButton(
           handelNext,
           buttonText,
+ nextButtonStyle,
         ),
         logInButton(
           onLogin,
@@ -180,6 +184,7 @@ Widget indicatorWidget(
 Widget nextButton(
   Function()? handelNext,
   String buttonText,
+  TextStyle? nextButtonStyle,
 ) {
   return commonButton(
     onTap: handelNext,
@@ -187,6 +192,7 @@ Widget nextButton(
     buttonText: buttonText,
     textColor: AppColors.white,
     backgroundColor: AppColors.blueMain,
+    textStyle: nextButtonStyle,
   );
 }
 
