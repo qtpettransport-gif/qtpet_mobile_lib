@@ -1,3 +1,7 @@
 library qtpet_mobile_lib;
 
 export 'widget/splash.dart';
+export 'widget/onboarding.dart';
+export 'model/welcome_model.dart';
+export 'constant/color.dart';
+export 'constant/custom_button.dart';
