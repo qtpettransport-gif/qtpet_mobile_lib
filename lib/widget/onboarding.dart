@@ -185,7 +185,7 @@ Widget nextButton(
     onTap: handelNext,
     padding: const EdgeInsets.all(8.0),
     buttonText: buttonText,
-    textColor: AppColors.blueMain,
+    textColor: AppColors.white,
     backgroundColor: AppColors.blueMain,
   );
 }
