@@ -1,0 +1,262 @@
+library qtpet_mobile_lib;
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../constant/color.dart';
+import '../constant/custom_button.dart';
+import 'common_input_field.dart';
+
+Widget signInWidget({
+  required ScrollBehavior behavior,
+  required String logo,
+  required String qtPet,
+  required TextStyle qtPetStyle,
+  required String transport,
+  required TextStyle transportStyle,
+  required String signIn,
+  required TextStyle signInStyle,
+  required String loginToContinue,
+  required TextStyle loginToContinueStyle,
+  required TextEditingController? emailController,
+  required String emailHint,
+  required FocusNode emailFocus,
+  required Function(String)? onEmailFieldSubmitted,
+  required TextEditingController? passwordController,
+  required String passwordHint,
+  required Function(String)? onPasswordFieldSubmitted,
+  required FocusNode passwordFocus,
+  required bool obscure,
+  required String openEye,
+  required String closeEye,
+  required Function()? onPressedObscure,
+  required Function()? onForgotPassword,
+  required String forgotPasswordText,
+  required TextStyle? forgotPasswordStyle,
+  required TextStyle? signInButtonStyle,
+  required bool signInLoading,
+  required Function()? onSignIn,
+  required String signInButtonText,
+  required String noAccountText,
+  required void Function()? onNoAccountClick,
+  required String clickableSignUp,
+  required String orConnectWith,
+  required bool isSocialLogin,
+  required Widget socialLoginWidget,
+  TextStyle? textInputTextStyle,
+  TextStyle? titleStyle,
+  TextStyle? spanStyle,
+  TextStyle? noAccountStyle,
+  TextStyle? noAccountStyle2,
+  TextStyle? noAccountStyle3,
+}) {
+  return ScrollConfiguration(
+    behavior: behavior,
+    child: SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Hero(
+            tag: 1,
+            child: Image.asset(
+              logo,
+              height: 100.h,
+              width: 170.h,
+            ),
+          ),
+          SizedBox(
+            height: 6.h,
+          ),
+          Text(
+            qtPet,
+            textAlign: TextAlign.center,
+            style: qtPetStyle,
+          ),
+          Text(
+            transport,
+            textAlign: TextAlign.center,
+            style: transportStyle,
+          ),
+          SizedBox(
+            height: 40.h,
+          ),
+          Text(
+            signIn,
+            textAlign: TextAlign.center,
+            style: signInStyle,
+          ),
+          Text(
+            loginToContinue,
+            textAlign: TextAlign.center,
+            style: loginToContinueStyle,
+          ),
+          SizedBox(
+            height: 20.h,
+          ),
+          email(
+            emailController,
+            emailHint,
+            onEmailFieldSubmitted,
+            emailFocus,
+          ),
+          SizedBox(
+            height: 20.h,
+          ),
+          password(
+            passwordController,
+            passwordHint,
+            onPasswordFieldSubmitted,
+            passwordFocus,
+            obscure,
+            openEye,
+            closeEye,
+            onPressedObscure,
+          ),
+          SizedBox(
+            height: 8.h,
+          ),
+          forgotPassword(
+            onForgotPassword,
+            forgotPasswordText,
+            forgotPasswordStyle,
+          ),
+          SizedBox(
+            height: 30.h,
+          ),
+          signInButton(
+            signInButtonStyle,
+            signInLoading,
+            onSignIn,
+            signInButtonText,
+          ),
+          SizedBox(
+            height: 25.h,
+          ),
+          noAccountWidget(
+            noAccountText,
+            onNoAccountClick,
+            clickableSignUp,
+            orConnectWith,
+            noAccountStyle,
+            noAccountStyle2,
+            noAccountStyle3,
+          ),
+          const SizedBox(
+            height: 20.0,
+          ),
+          isSocialLogin == true ? socialLoginWidget : const SizedBox(),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget email(
+  TextEditingController? emailController,
+  String emailHint,
+  Function(String)? onEmailFieldSubmitted,
+  FocusNode emailFocus,
+) {
+  return CustomTextField(
+    suffixIcon: const Icon(Icons.email_outlined),
+    controller: emailController,
+    hintTexts: emailHint,
+    keyBordType: TextInputType.emailAddress,
+    onFieldSubmitted: onEmailFieldSubmitted,
+    focusNode: emailFocus,
+    onChanges: () {},
+    validateFunction: (value) {},
+  );
+}
+
+Widget password(
+  TextEditingController? passwordController,
+  String passwordHint,
+  Function(String)? onPasswordFieldSubmitted,
+  FocusNode passwordFocus,
+  bool obscure,
+  String openEye,
+  String closeEye,
+  Function()? onPressedObscure,
+) {
+  return CustomTextField(
+    suffixIcon: IconButton(
+      onPressed: onPressedObscure,
+      icon: Image.asset(
+        obscure ? openEye : closeEye,
+        color: AppColors.hintColor,
+        height: 30.h,
+        width: 30.w,
+      ),
+    ),
+    keyBordType: TextInputType.visiblePassword,
+    controller: passwordController,
+    hintTexts: passwordHint,
+    onFieldSubmitted: onPasswordFieldSubmitted,
+    focusNode: passwordFocus,
+    onChanges: () {},
+    obscureText: obscure,
+    validateFunction: (value) {},
+  );
+}
+
+Widget forgotPassword(
+  Function()? onForgotPassword,
+  String forgotPasswordText,
+  TextStyle? forgotPasswordStyle,
+) {
+  return Align(
+    alignment: Alignment.centerRight,
+    child: InkWell(
+      onTap: onForgotPassword,
+      child: Text(
+        forgotPasswordText,
+        textAlign: TextAlign.right,
+        style: forgotPasswordStyle,
+      ),
+    ),
+  );
+}
+
+Widget signInButton(
+  TextStyle? signInButtonStyle,
+  bool signInLoading,
+  Function()? onSignIn,
+  String signInButtonText,
+) {
+  return commonButton(
+    textStyle: signInButtonStyle,
+    loading: signInLoading,
+    onTap: onSignIn,
+    padding: const EdgeInsets.all(8.0),
+    buttonText: signInButtonText,
+  );
+}
+
+Widget noAccountWidget(
+  String noAccountText,
+  void Function()? onNoAccountClick,
+  String clickableSignUp,
+  String orConnectWith,
+  TextStyle? noAccountStyle,
+  TextStyle? noAccountStyle2,
+  TextStyle? noAccountStyle3,
+) {
+  return RichText(
+    textAlign: TextAlign.center,
+    text: TextSpan(
+      text: noAccountText,
+      style: noAccountStyle,
+      children: <TextSpan>[
+        TextSpan(
+          recognizer: TapGestureRecognizer()..onTap = onNoAccountClick,
+          text: clickableSignUp,
+          style: noAccountStyle2,
+        ),
+        TextSpan(text: "\n\n$orConnectWith", style: noAccountStyle3),
+      ],
+    ),
+  );
+}
