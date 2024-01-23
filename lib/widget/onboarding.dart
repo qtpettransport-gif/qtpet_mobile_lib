@@ -7,25 +7,25 @@ import '../constant/color.dart';
 import '../constant/custom_button.dart';
 import '../model/welcome_model.dart';
 
-Widget onBoardingWidget(
-  BuildContext context,
-  ScrollBehavior customScrollBehavior,
+Widget onBoardingWidget({
+  required BuildContext context,
+  required ScrollBehavior customScrollBehavior,
   int? itemCount,
-  List<WelcomeModel> items,
+  required List<WelcomeModel> items,
   void Function(int)? onPageChanged,
   PageController? controller,
-  String logo,
-  String qtPetTransportText,
+  required String logo,
+  required String qtPetTransportText,
   TextStyle? qtPetTransportStyle,
   TextStyle? headingStyle,
   TextStyle? descStyle,
-  int currentPage,
+  required int currentPage,
   Function()? handelNext,
-  String buttonText,
+  required String buttonText,
   Function()? onLogin,
-  String loginText,
+  required String loginText,
   TextStyle? loginButtonStyle,
-) {
+}) {
   return Scaffold(
     body: ScrollConfiguration(
       behavior: customScrollBehavior,
