@@ -42,7 +42,12 @@ Widget commonButton({
                 color: textColor,
               ),
             )
-          : Text(buttonText, style: textStyle,),
+          : Text(
+              buttonText,
+              style: textStyle?.copyWith(
+                color: textColor,
+              ),
+            ),
     ),
   );
 }

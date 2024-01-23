@@ -182,11 +182,12 @@ Widget nextButton(
   String buttonText,
 ) {
   return commonButton(
-      onTap: handelNext,
-      padding: const EdgeInsets.all(8.0),
-      buttonText: buttonText,
-      textColor: AppColors.white,
-      backgroundColor: AppColors.blueMain);
+    onTap: handelNext,
+    padding: const EdgeInsets.all(8.0),
+    buttonText: buttonText,
+    textColor: AppColors.blueMain,
+    backgroundColor: AppColors.blueMain,
+  );
 }
 
 Widget logInButton(
