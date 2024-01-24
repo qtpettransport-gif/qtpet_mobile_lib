@@ -100,6 +100,9 @@ Widget signInWidget({
             emailHint,
             onEmailFieldSubmitted,
             emailFocus,
+            textInputTextStyle,
+            titleStyle,
+            spanStyle,
           ),
           SizedBox(
             height: 20.h,
@@ -113,6 +116,9 @@ Widget signInWidget({
             openEye,
             closeEye,
             onPressedObscure,
+            textInputTextStyle,
+            titleStyle,
+            spanStyle,
           ),
           SizedBox(
             height: 8.h,
@@ -158,6 +164,9 @@ Widget email(
   String emailHint,
   Function(String)? onEmailFieldSubmitted,
   FocusNode emailFocus,
+  TextStyle? textInputTextStyle,
+  TextStyle? titleStyle,
+  TextStyle? spanStyle,
 ) {
   return CustomTextField(
     suffixIcon: const Icon(Icons.email_outlined),
@@ -168,6 +177,9 @@ Widget email(
     focusNode: emailFocus,
     onChanges: () {},
     validateFunction: (value) {},
+    textInputTextStyle: textInputTextStyle,
+    titleStyle: titleStyle,
+    spanStyle: spanStyle,
   );
 }
 
@@ -180,6 +192,9 @@ Widget password(
   String openEye,
   String closeEye,
   Function()? onPressedObscure,
+  TextStyle? textInputTextStyle,
+  TextStyle? titleStyle,
+  TextStyle? spanStyle,
 ) {
   return CustomTextField(
     suffixIcon: IconButton(
@@ -199,6 +214,9 @@ Widget password(
     onChanges: () {},
     obscureText: obscure,
     validateFunction: (value) {},
+    textInputTextStyle: textInputTextStyle,
+    titleStyle: titleStyle,
+    spanStyle: spanStyle,
   );
 }
 
