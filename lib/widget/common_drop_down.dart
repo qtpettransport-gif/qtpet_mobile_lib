@@ -1,0 +1,160 @@
+library qtpet_mobile_lib;
+
+import 'package:flutter/material.dart';
+
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../constant/color.dart';
+
+// ignore: must_be_immutable
+class CustomDropDown extends StatefulWidget {
+  String? title;
+
+  double? heights;
+
+  final String? hintTexts;
+
+  TextStyle textInputTextStyle;
+  TextStyle hintTextStyle;
+  double? width;
+  bool showTitle;
+  bool isRequired;
+
+  Color? backgroundColor;
+  Color? borderColor;
+  BorderRadiusGeometry? borderRadius;
+
+  final List<String> itemList;
+  String? selectedValue;
+  final ValueChanged<String> onChanged;
+  TextStyle? titleStyle;
+  TextStyle? spanStyle;
+
+  CustomDropDown({
+    this.heights,
+    this.title,
+    this.hintTexts,
+    required this.textInputTextStyle,
+    required this.hintTextStyle,
+    this.width,
+    this.showTitle = false,
+    this.isRequired = false,
+    Key? key,
+    this.backgroundColor,
+    this.borderColor,
+    this.borderRadius,
+    required this.itemList,
+    required this.onChanged,
+    required this.titleStyle,
+    required this.spanStyle,
+  }) : super(key: key);
+
+  @override
+  State<CustomDropDown> createState() => _CustomTextFieldState();
+}
+
+class _CustomTextFieldState extends State<CustomDropDown> {
+  DateTime selectedDateTime = DateTime.now();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        widget.showTitle
+            ? RichText(
+                textAlign: TextAlign.center,
+                text: TextSpan(
+                  text: widget.title ?? "",
+                  style: widget.titleStyle,
+                  children: <TextSpan>[
+                    widget.isRequired
+                        ? TextSpan(text: "*", style: widget.spanStyle)
+                        : const TextSpan(),
+                  ],
+                ),
+              )
+            : const SizedBox.shrink(),
+        Container(
+          margin: EdgeInsets.only(top: widget.showTitle ? 10.h : 0),
+          decoration: BoxDecoration(
+            border: Border.all(color: widget.borderColor ?? AppColors.white),
+            color: widget.backgroundColor ?? AppColors.white,
+            borderRadius:
+                widget.borderRadius ?? BorderRadius.all(Radius.circular(50.r)),
+          ),
+          height: widget.heights ?? 55.h,
+          width: widget.width ?? double.infinity,
+          clipBehavior: Clip.hardEdge,
+          alignment: Alignment.center,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton<String>(
+                    padding: EdgeInsets.only(
+                        left: 25.h, right: 10.h, top: 10.h, bottom: 10.h),
+                    hint: Padding(
+                      padding: EdgeInsets.only(left: 3.w),
+                      child: Text(
+                        widget.hintTexts ?? "",
+                        style: widget.hintTextStyle,
+                      ),
+                    ),
+                    icon: Padding(
+                      padding: EdgeInsets.only(right: 3.w),
+                      child: const Align(
+                        alignment: Alignment.centerRight,
+                        child: Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          color: AppColors.black,
+                          size: 30,
+                        ),
+                      ),
+                    ),
+                    isExpanded: true,
+                    itemHeight: 50,
+                    value: widget.selectedValue,
+                    onChanged: (String? newValue) {
+                      setState(() => widget.selectedValue = newValue);
+                      widget.onChanged(newValue ?? '');
+                    },
+                    selectedItemBuilder: (BuildContext context) {
+                      return widget.itemList.map((String value) {
+                        return Padding(
+                          padding: EdgeInsets.only(left: 4.w),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(widget.selectedValue ?? '',
+                                textAlign: TextAlign.left,
+                                style: widget.textInputTextStyle),
+                          ),
+                        );
+                      }).toList();
+                    },
+                    items: widget.itemList.map(
+                      (String value) {
+                        return DropdownMenuItem<String>(
+                          value: value,
+                          child: Padding(
+                            padding: EdgeInsets.only(left: 4.w, top: 5.h),
+                            child: Text(value,
+                                textAlign: TextAlign.left,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: widget.textInputTextStyle),
+                          ),
+                        );
+                      },
+                    ).toList(),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

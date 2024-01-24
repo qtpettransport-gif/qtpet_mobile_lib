@@ -22,8 +22,9 @@ class CustomTextField extends StatefulWidget {
   final FocusNode? focusNode;
   TextStyle? textStyles;
   final String? hintTexts;
-  Function? onChanges;
+  Function(String)? onChanges;
   TextStyle? textInputTextStyle;
+  TextStyle? hintTextStyle;
   Color? textFieldBackground;
   double? width;
   bool showTitle;
@@ -63,6 +64,7 @@ class CustomTextField extends StatefulWidget {
     this.hintTexts,
     this.onChanges,
     this.textInputTextStyle,
+    this.hintTextStyle,
     this.textFieldBackground,
     this.width,
     this.showTitle = false,
@@ -97,7 +99,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       children: [
         widget.showTitle
             ? RichText(
-                textAlign: TextAlign.center,
+                textAlign: TextAlign.start,
                 text: TextSpan(
                   text: widget.title ?? "",
                   style: widget.titleStyle,
@@ -139,7 +141,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                   scrollPadding:
                       EdgeInsets.only(bottom: (widget.heights ?? 60.0) + 10),
                   readOnly: widget.readOnly,
-                  onChanged: (value) => widget.onChanges,
+                  onChanged:widget.onChanges,
                   keyboardAppearance: Brightness.light,
                   textAlign: widget.textAligns ?? TextAlign.start,
                   expands: widget.expands,
@@ -162,8 +164,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
                     ),
                     suffixIcon: widget.suffixIcon,
                     contentPadding: EdgeInsets.only(
-                        left: 25.h, right: 25.h, top: 10.h, bottom: 15.h),
-                    hintStyle: widget.textInputTextStyle,
+                      left: 25.h,
+                      right: 25.h,
+                      top: 10.h,
+                      bottom: 15.h,
+                    ),
+                    hintStyle: widget.hintTextStyle,
                     hintText: widget.hintTexts,
                     border: InputBorder.none,
                     focusedBorder: InputBorder.none,

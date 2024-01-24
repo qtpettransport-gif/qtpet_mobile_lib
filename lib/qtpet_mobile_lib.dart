@@ -11,3 +11,4 @@ export 'widget/common_input_field.dart';
 export 'widget/forgot_password.dart';
 export 'widget/common_drop_down.dart';
 export 'widget/common_dialogue.dart';
+export 'extensions/space_extension.dart';

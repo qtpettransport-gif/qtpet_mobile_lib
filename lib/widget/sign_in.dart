@@ -45,6 +45,7 @@ Widget signInWidget({
   required bool isSocialLogin,
   required Widget socialLoginWidget,
   TextStyle? textInputTextStyle,
+  TextStyle? hintTextStyle,
   TextStyle? titleStyle,
   TextStyle? spanStyle,
   TextStyle? noAccountStyle,
@@ -101,6 +102,7 @@ Widget signInWidget({
             onEmailFieldSubmitted,
             emailFocus,
             textInputTextStyle,
+            hintTextStyle,
             titleStyle,
             spanStyle,
           ),
@@ -117,6 +119,7 @@ Widget signInWidget({
             closeEye,
             onPressedObscure,
             textInputTextStyle,
+            hintTextStyle,
             titleStyle,
             spanStyle,
           ),
@@ -144,15 +147,20 @@ Widget signInWidget({
             noAccountText,
             onNoAccountClick,
             clickableSignUp,
-            orConnectWith,
             noAccountStyle,
             noAccountStyle2,
-            noAccountStyle3,
           ),
-          const SizedBox(
-            height: 20.0,
-          ),
-          isSocialLogin == true ? socialLoginWidget : const SizedBox(),
+          isSocialLogin == true
+              ? Column(
+                  children: [
+                    Text("\n\n$orConnectWith", style: noAccountStyle3),
+                    const SizedBox(
+                      height: 20.0,
+                    ),
+                    socialLoginWidget,
+                  ],
+                )
+              : const SizedBox(),
         ],
       ),
     ),
@@ -165,6 +173,7 @@ Widget email(
   Function(String)? onEmailFieldSubmitted,
   FocusNode emailFocus,
   TextStyle? textInputTextStyle,
+  TextStyle? hintTextStyle,
   TextStyle? titleStyle,
   TextStyle? spanStyle,
 ) {
@@ -175,9 +184,10 @@ Widget email(
     keyBordType: TextInputType.emailAddress,
     onFieldSubmitted: onEmailFieldSubmitted,
     focusNode: emailFocus,
-    onChanges: () {},
+    onChanges: (value) {},
     validateFunction: (value) {},
     textInputTextStyle: textInputTextStyle,
+    hintTextStyle: hintTextStyle,
     titleStyle: titleStyle,
     spanStyle: spanStyle,
   );
@@ -193,6 +203,7 @@ Widget password(
   String closeEye,
   Function()? onPressedObscure,
   TextStyle? textInputTextStyle,
+  TextStyle? hintTextStyle,
   TextStyle? titleStyle,
   TextStyle? spanStyle,
 ) {
@@ -211,10 +222,11 @@ Widget password(
     hintTexts: passwordHint,
     onFieldSubmitted: onPasswordFieldSubmitted,
     focusNode: passwordFocus,
-    onChanges: () {},
+    onChanges: (value) {},
     obscureText: obscure,
     validateFunction: (value) {},
     textInputTextStyle: textInputTextStyle,
+    hintTextStyle: hintTextStyle,
     titleStyle: titleStyle,
     spanStyle: spanStyle,
   );
@@ -257,10 +269,8 @@ Widget noAccountWidget(
   String noAccountText,
   void Function()? onNoAccountClick,
   String clickableSignUp,
-  String orConnectWith,
   TextStyle? noAccountStyle,
   TextStyle? noAccountStyle2,
-  TextStyle? noAccountStyle3,
 ) {
   return RichText(
     textAlign: TextAlign.center,
@@ -273,7 +283,6 @@ Widget noAccountWidget(
           text: clickableSignUp,
           style: noAccountStyle2,
         ),
-        TextSpan(text: "\n\n$orConnectWith", style: noAccountStyle3),
       ],
     ),
   );
