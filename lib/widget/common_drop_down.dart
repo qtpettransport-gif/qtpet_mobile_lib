@@ -63,7 +63,7 @@ class _CustomTextFieldState extends State<CustomDropDown> {
       children: [
         widget.showTitle
             ? RichText(
-                textAlign: TextAlign.center,
+                textAlign: TextAlign.start,
                 text: TextSpan(
                   text: widget.title ?? "",
                   style: widget.titleStyle,
@@ -83,7 +83,7 @@ class _CustomTextFieldState extends State<CustomDropDown> {
             borderRadius:
                 widget.borderRadius ?? BorderRadius.all(Radius.circular(50.r)),
           ),
-          height: widget.heights ?? 55.h,
+          height: widget.heights ?? 60.h,
           width: widget.width ?? double.infinity,
           clipBehavior: Clip.hardEdge,
           alignment: Alignment.center,
