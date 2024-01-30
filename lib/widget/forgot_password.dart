@@ -38,7 +38,7 @@ Widget forgotPasswordWidget({
           child: SingleChildScrollView(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 headingWidget(
                   onBackClick,
@@ -48,6 +48,19 @@ Widget forgotPasswordWidget({
                 ),
                 SizedBox(
                   height: 50.h,
+                ),
+                Align(
+                  alignment: Alignment.center,
+                  child: Hero(
+                    tag: 1,
+                    child: Image.asset(
+                      logo,
+                      height: 120.h,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 40.h,
                 ),
                 infoWidget(informationText, infoStyle),
                 SizedBox(
@@ -91,7 +104,7 @@ Widget headingWidget(
   TextStyle? forgotPasswordStyle,
 ) {
   return Row(
-    mainAxisAlignment: MainAxisAlignment.center,
+    mainAxisAlignment: MainAxisAlignment.start,
     children: [
       InkWell(
         onTap: onBackClick,
@@ -103,16 +116,6 @@ Widget headingWidget(
       ),
       SizedBox(
         width: 10.w,
-      ),
-      Hero(
-        tag: 1,
-        child: Image.asset(
-          logo,
-          height: 60.h,
-        ),
-      ),
-      const SizedBox(
-        width: 10.0,
       ),
       Text(
         forgotPasswordText,
@@ -140,6 +143,7 @@ Widget inputFieldWidget(
   FocusNode? emailFocus,
 ) {
   return CustomTextField(
+    textInputAction: TextInputAction.done,
     titleStyle: titleStyle,
     spanStyle: spanStyle,
     textInputTextStyle: textInputTextStyle,

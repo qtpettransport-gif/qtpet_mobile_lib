@@ -21,6 +21,8 @@ Widget signInWidget({
   required TextStyle loginToContinueStyle,
   required TextEditingController? emailController,
   required String emailHint,
+  required String emailTitle,
+  required String passwordTitle,
   required FocusNode emailFocus,
   required Function(String)? onEmailFieldSubmitted,
   required TextEditingController? passwordController,
@@ -99,6 +101,7 @@ Widget signInWidget({
           email(
             emailController,
             emailHint,
+            emailTitle,
             onEmailFieldSubmitted,
             emailFocus,
             textInputTextStyle,
@@ -112,6 +115,7 @@ Widget signInWidget({
           password(
             passwordController,
             passwordHint,
+            passwordTitle,
             onPasswordFieldSubmitted,
             passwordFocus,
             obscure,
@@ -170,6 +174,7 @@ Widget signInWidget({
 Widget email(
   TextEditingController? emailController,
   String emailHint,
+  String emailTitle,
   Function(String)? onEmailFieldSubmitted,
   FocusNode emailFocus,
   TextStyle? textInputTextStyle,
@@ -178,6 +183,9 @@ Widget email(
   TextStyle? spanStyle,
 ) {
   return CustomTextField(
+    title: emailTitle,
+    isRequired: true,
+    showTitle: true,
     suffixIcon: const Icon(Icons.email_outlined),
     controller: emailController,
     hintTexts: emailHint,
@@ -196,6 +204,7 @@ Widget email(
 Widget password(
   TextEditingController? passwordController,
   String passwordHint,
+  String passwordTitle,
   Function(String)? onPasswordFieldSubmitted,
   FocusNode passwordFocus,
   bool obscure,
@@ -208,6 +217,10 @@ Widget password(
   TextStyle? spanStyle,
 ) {
   return CustomTextField(
+    title: passwordTitle,
+    isRequired: true,
+    showTitle: true,
+    textInputAction: TextInputAction.done,
     suffixIcon: IconButton(
       onPressed: onPressedObscure,
       icon: Image.asset(

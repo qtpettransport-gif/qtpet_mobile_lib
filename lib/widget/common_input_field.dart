@@ -44,6 +44,8 @@ class CustomTextField extends StatefulWidget {
   final dynamic validateFunction;
   TextStyle? titleStyle;
   TextStyle? spanStyle;
+  int? maxLength;
+  String? initialValue;
 
   CustomTextField({
     @required this.controller,
@@ -83,6 +85,8 @@ class CustomTextField extends StatefulWidget {
     this.validateFunction,
     this.titleStyle,
     this.spanStyle,
+    this.maxLength,
+    this.initialValue,
   }) : super(key: key);
 
   @override
@@ -96,6 +100,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         widget.showTitle
             ? RichText(
@@ -119,68 +124,62 @@ class _CustomTextFieldState extends State<CustomTextField> {
           decoration: BoxDecoration(
             border: Border.all(color: widget.borderColor ?? AppColors.white),
             color: widget.backgroundColor ?? AppColors.white,
-            borderRadius:
-                widget.borderRadius ?? BorderRadius.all(Radius.circular(50.r)),
+            borderRadius: widget.borderRadius ?? BorderRadius.circular(50.r),
           ),
           height: widget.heights ?? 60.h,
           width: widget.width ?? double.infinity,
           clipBehavior: Clip.hardEdge,
-          alignment: Alignment.center,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: TextFormField(
-                  autofocus: widget.autoFocus ?? false,
-                  validator: widget.validateFunction,
-                  cursorColor: widget.cursorColor ?? AppColors.black,
-                  textCapitalization:
-                      widget.textCapitalization ?? TextCapitalization.none,
-                  enableInteractiveSelection: true,
-                  onFieldSubmitted: widget.onFieldSubmitted,
-                  scrollPadding:
-                      EdgeInsets.only(bottom: (widget.heights ?? 60.0) + 10),
-                  readOnly: widget.readOnly,
-                  onChanged:widget.onChanges,
-                  keyboardAppearance: Brightness.light,
-                  textAlign: widget.textAligns ?? TextAlign.start,
-                  expands: widget.expands,
-                  focusNode: widget.focusNode,
-                  inputFormatters: widget.inputFormatters,
-                  keyboardType: widget.keyBordType,
-                  maxLines: widget.maxLines ?? 1,
-                  minLines: widget.minLines ?? 1,
-                  obscureText: widget.obscureText,
-                  controller: widget.controller,
-                  textInputAction: widget.textInputAction,
-                  style: widget.textInputTextStyle,
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: widget.backgroundColor ?? AppColors.white,
-                    errorStyle: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                      // fontFamily: FontFamily.INTER_REGULAR,
-                      fontSize: 12.sp,
-                    ),
-                    suffixIcon: widget.suffixIcon,
-                    contentPadding: EdgeInsets.only(
-                      left: 25.h,
-                      right: 25.h,
-                      top: 10.h,
-                      bottom: 15.h,
-                    ),
-                    hintStyle: widget.hintTextStyle,
-                    hintText: widget.hintTexts,
-                    border: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    errorBorder: InputBorder.none,
-                    disabledBorder: InputBorder.none,
-                  ),
-                  onTap: widget.onTap,
-                ),
+          alignment: Alignment.centerLeft,
+          padding: EdgeInsets.only(
+            left: 6.w,
+            right: 4.w,
+          ),
+          child: TextFormField(
+            initialValue: widget.initialValue,
+            maxLength: widget.maxLength,
+            autofocus: widget.autoFocus ?? false,
+            validator: widget.validateFunction,
+            cursorColor: widget.cursorColor ?? AppColors.black,
+            textCapitalization:
+                widget.textCapitalization ?? TextCapitalization.none,
+            enableInteractiveSelection: true,
+            onFieldSubmitted: widget.onFieldSubmitted,
+            // scrollPadding:
+            //     EdgeInsets.only(bottom: (widget.heights ?? 60.0) + 10),
+            readOnly: widget.readOnly,
+            onChanged: widget.onChanges,
+            keyboardAppearance: Brightness.light,
+            textAlign: widget.textAligns ?? TextAlign.start,
+            expands: widget.expands,
+            focusNode: widget.focusNode,
+            inputFormatters: widget.inputFormatters,
+            keyboardType: widget.keyBordType,
+            maxLines: widget.maxLines ?? 1,
+            minLines: widget.minLines ?? 1,
+            obscureText: widget.obscureText,
+            controller: widget.controller,
+            textInputAction: widget.textInputAction,
+            style: widget.textInputTextStyle,
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: widget.backgroundColor ?? AppColors.white,
+              errorStyle: TextStyle(
+                color: Theme.of(context).colorScheme.error,
+                // fontFamily: FontFamily.INTER_REGULAR,
+                fontSize: 12.sp,
               ),
-            ],
+              suffixIcon: widget.suffixIcon,
+              suffixIconColor: AppColors.suffixColor,
+              // contentPadding: EdgeInsets.zero,
+              hintStyle: widget.hintTextStyle,
+              hintText: widget.hintTexts,
+              border: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              errorBorder: InputBorder.none,
+              disabledBorder: InputBorder.none,
+            ),
+            onTap: widget.onTap,
           ),
         ),
       ],

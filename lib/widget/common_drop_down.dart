@@ -1,5 +1,7 @@
 library qtpet_mobile_lib;
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -31,6 +33,7 @@ class CustomDropDown extends StatefulWidget {
   TextStyle? spanStyle;
 
   CustomDropDown({
+    this.selectedValue,
     this.heights,
     this.title,
     this.hintTexts,
@@ -93,6 +96,18 @@ class _CustomTextFieldState extends State<CustomDropDown> {
               Expanded(
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
+                    onTap: widget.itemList.isEmpty
+                        ? () {
+                            log('itemList is empty');
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  'No ${widget.title ?? 'item'} Found',
+                                ),
+                              ),
+                            );
+                          }
+                        : null,
                     padding: EdgeInsets.only(
                         left: 25.h, right: 10.h, top: 10.h, bottom: 10.h),
                     hint: Padding(

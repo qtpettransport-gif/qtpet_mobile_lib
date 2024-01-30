@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:qtpet_mobile_lib/constant/color.dart';
 
 Widget backgroundWidget({
   required Widget children,
@@ -17,6 +17,7 @@ Widget backgroundWidget({
         ),
         fit: BoxFit.fill,
       ),
+      color: AppColors.white,
     ),
     child: Padding(
       padding: padding,
