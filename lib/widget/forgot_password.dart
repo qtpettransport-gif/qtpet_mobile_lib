@@ -32,6 +32,12 @@ Widget forgotPasswordWidget({
     mainAxisAlignment: MainAxisAlignment.start,
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
+      headingWidget(
+        onBackClick,
+        logo,
+        forgotPasswordText,
+        forgotPasswordStyle,
+      ),
       Expanded(
         child: ScrollConfiguration(
           behavior: customScrollBehavior,
@@ -40,14 +46,8 @@ Widget forgotPasswordWidget({
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                headingWidget(
-                  onBackClick,
-                  logo,
-                  forgotPasswordText,
-                  forgotPasswordStyle,
-                ),
                 SizedBox(
-                  height: 50.h,
+                  height: 80.h,
                 ),
                 Align(
                   alignment: Alignment.center,

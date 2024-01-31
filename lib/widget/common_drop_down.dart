@@ -109,7 +109,7 @@ class _CustomTextFieldState extends State<CustomDropDown> {
                           }
                         : null,
                     padding: EdgeInsets.only(
-                        left: 25.h, right: 10.h, top: 10.h, bottom: 10.h),
+                        left: 15.h, right: 10.h, top: 10.h, bottom: 10.h),
                     hint: Padding(
                       padding: EdgeInsets.only(left: 3.w),
                       child: Text(
