@@ -29,7 +29,7 @@ Widget commonButton({
         color: backgroundColor ?? AppColors.white,
         borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
       ),
-      height: height = 55.h,
+      height: height ?? 55.h,
       width: width,
       clipBehavior: Clip.hardEdge,
       alignment: Alignment.center,
