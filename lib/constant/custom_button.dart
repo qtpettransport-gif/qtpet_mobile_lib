@@ -25,7 +25,6 @@ Widget commonButton({
       padding: padding,
       margin: margin,
       decoration: BoxDecoration(
-        border: Border.all(color: borderColor ?? AppColors.white),
         color: backgroundColor ?? AppColors.white,
         borderRadius: BorderRadius.all(Radius.circular(borderRadius)),
       ),
