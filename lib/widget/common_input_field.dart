@@ -122,7 +122,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
         Container(
           margin: EdgeInsets.only(top: widget.showTitle ? 10.h : 0),
           decoration: BoxDecoration(
-            border: Border.all(color: widget.borderColor ?? AppColors.white),
+            border: Border.all(
+              color: widget.borderColor ?? AppColors.transparent,
+            ),
             color: widget.backgroundColor ?? AppColors.white,
             borderRadius: widget.borderRadius ?? BorderRadius.circular(50.r),
           ),
