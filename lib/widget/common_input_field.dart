@@ -97,6 +97,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
   DateTime selectedDateTime = DateTime.now();
 
   InputBorder get border => OutlineInputBorder(
+        borderSide: const BorderSide(
+          color: AppColors.transparent,
+        ),
         borderRadius: widget.borderRadius ?? BorderRadius.circular(50.r),
       );
 
@@ -136,7 +139,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           // ),
           height: widget.heights ?? 60.h,
           width: widget.width ?? double.infinity,
-          clipBehavior: Clip.hardEdge,
+          // clipBehavior: Clip.hardEdge,
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.only(
             left: 6.w,
