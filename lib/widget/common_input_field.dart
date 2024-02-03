@@ -157,6 +157,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
             onFieldSubmitted: widget.onFieldSubmitted,
             // scrollPadding:
             //     EdgeInsets.only(bottom: (widget.heights ?? 60.0) + 10),
+
             readOnly: widget.readOnly,
             onChanged: widget.onChanges,
             keyboardAppearance: Brightness.light,
@@ -181,7 +182,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               ),
               suffixIcon: widget.suffixIcon,
               suffixIconColor: AppColors.suffixColor,
-              // contentPadding: EdgeInsets.zero,
+              contentPadding: EdgeInsets.zero,
               hintStyle: widget.hintTextStyle,
               hintText: widget.hintTexts,
               border: border,
