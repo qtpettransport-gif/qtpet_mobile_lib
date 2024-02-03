@@ -36,7 +36,7 @@ class CustomTextField extends StatefulWidget {
   Color? backgroundColor;
   Color? borderColor;
   final TextInputAction? textInputAction;
-  BorderRadiusGeometry? borderRadius;
+  BorderRadius? borderRadius;
   Color? cursorColor;
   TextCapitalization? textCapitalization;
   final void Function(String)? onFieldSubmitted;
@@ -96,6 +96,10 @@ class CustomTextField extends StatefulWidget {
 class _CustomTextFieldState extends State<CustomTextField> {
   DateTime selectedDateTime = DateTime.now();
 
+  InputBorder get border => OutlineInputBorder(
+        borderRadius: widget.borderRadius ?? BorderRadius.circular(50.r),
+      );
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -120,14 +124,16 @@ class _CustomTextFieldState extends State<CustomTextField> {
               )
             : const SizedBox.shrink(),
         Container(
-          margin: EdgeInsets.only(top: widget.showTitle ? 10.h : 0),
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: widget.borderColor ?? AppColors.transparent,
-            ),
-            color: widget.backgroundColor ?? AppColors.white,
-            borderRadius: widget.borderRadius ?? BorderRadius.circular(50.r),
+          margin: EdgeInsets.only(
+            top: widget.showTitle ? 10.h : 0,
           ),
+          // decoration: BoxDecoration(
+          //   border: Border.all(
+          //     color: widget.borderColor ?? AppColors.transparent,
+          //   ),
+          //   // color: widget.backgroundColor ?? AppColors.white,
+          //   borderRadius: widget.borderRadius ?? BorderRadius.circular(50.r),
+          // ),
           height: widget.heights ?? 60.h,
           width: widget.width ?? double.infinity,
           clipBehavior: Clip.hardEdge,
@@ -175,11 +181,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
               // contentPadding: EdgeInsets.zero,
               hintStyle: widget.hintTextStyle,
               hintText: widget.hintTexts,
-              border: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              errorBorder: InputBorder.none,
-              disabledBorder: InputBorder.none,
+              border: border,
+              focusedBorder: border,
+              enabledBorder: border,
+              errorBorder: border,
+              disabledBorder: border,
             ),
             onTap: widget.onTap,
           ),
