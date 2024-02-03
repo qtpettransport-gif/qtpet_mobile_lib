@@ -182,7 +182,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               ),
               suffixIcon: widget.suffixIcon,
               suffixIconColor: AppColors.suffixColor,
-              contentPadding: EdgeInsets.zero,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12.0),
               hintStyle: widget.hintTextStyle,
               hintText: widget.hintTexts,
               border: border,
