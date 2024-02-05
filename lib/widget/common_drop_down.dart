@@ -9,7 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constant/color.dart';
 
 // ignore: must_be_immutable
-class CustomDropDown extends StatefulWidget {
+class CustomDropDown<T> extends StatefulWidget {
   String? title;
 
   double? heights;
@@ -26,9 +26,11 @@ class CustomDropDown extends StatefulWidget {
   Color? borderColor;
   BorderRadiusGeometry? borderRadius;
 
-  final List<String> itemList;
-  String? selectedValue;
-  final ValueChanged<String> onChanged;
+  final List<T> itemList;
+  T? selectedValue;
+
+  // final Function(T) onChanged;
+  final ValueChanged<T?> onChanged;
   TextStyle? titleStyle;
   TextStyle? spanStyle;
 
@@ -53,11 +55,17 @@ class CustomDropDown extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<CustomDropDown> createState() => _CustomTextFieldState();
+  State<CustomDropDown> createState() => _CustomTextFieldState<T>();
 }
 
-class _CustomTextFieldState extends State<CustomDropDown> {
+class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
   DateTime selectedDateTime = DateTime.now();
+
+  @override
+  initState() {
+    print('T type $T');
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +103,7 @@ class _CustomTextFieldState extends State<CustomDropDown> {
             children: [
               Expanded(
                 child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
+                  child: DropdownButton<T>(
                     onTap: widget.itemList.isEmpty
                         ? () {
                             log('itemList is empty');
@@ -131,17 +139,17 @@ class _CustomTextFieldState extends State<CustomDropDown> {
                     isExpanded: true,
                     itemHeight: 50,
                     value: widget.selectedValue,
-                    onChanged: (String? newValue) {
+                    onChanged: (T? newValue) {
                       setState(() => widget.selectedValue = newValue);
-                      widget.onChanged(newValue ?? '');
+                      widget.onChanged(newValue);
                     },
                     selectedItemBuilder: (BuildContext context) {
-                      return widget.itemList.map((String value) {
+                      return widget.itemList.map((value) {
                         return Padding(
                           padding: EdgeInsets.only(left: 4.w),
                           child: Align(
                             alignment: Alignment.centerLeft,
-                            child: Text(widget.selectedValue ?? '',
+                            child: Text(widget.selectedValue?.toString() ?? '',
                                 textAlign: TextAlign.left,
                                 style: widget.textInputTextStyle),
                           ),
@@ -149,12 +157,12 @@ class _CustomTextFieldState extends State<CustomDropDown> {
                       }).toList();
                     },
                     items: widget.itemList.map(
-                      (String value) {
-                        return DropdownMenuItem<String>(
+                      (value) {
+                        return DropdownMenuItem<T>(
                           value: value,
                           child: Padding(
                             padding: EdgeInsets.only(left: 4.w, top: 5.h),
-                            child: Text(value,
+                            child: Text(value.toString(),
                                 textAlign: TextAlign.left,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
