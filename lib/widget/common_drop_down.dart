@@ -10,32 +10,33 @@ import '../constant/color.dart';
 
 // ignore: must_be_immutable
 class CustomDropDown<T> extends StatefulWidget {
-  String? title;
+  final String? title;
 
-  double? heights;
+  final double? heights;
 
   final String? hintTexts;
 
-  TextStyle textInputTextStyle;
-  TextStyle hintTextStyle;
-  double? width;
-  bool showTitle;
-  bool isRequired;
+  final TextStyle textInputTextStyle;
+  final TextStyle hintTextStyle;
+  final double? width;
+  final bool showTitle;
+  final bool isRequired;
 
-  Color? backgroundColor;
-  Color? borderColor;
-  BorderRadiusGeometry? borderRadius;
-
+  final Color? backgroundColor;
+  final Color? borderColor;
+  final BorderRadiusGeometry? borderRadius;
+  final EdgeInsetsGeometry? padding;
   final List<T> itemList;
   T? selectedValue;
 
   // final Function(T) onChanged;
   final ValueChanged<T?> onChanged;
-  TextStyle? titleStyle;
-  TextStyle? spanStyle;
+  final TextStyle? titleStyle;
+  final TextStyle? spanStyle;
 
   CustomDropDown({
     this.selectedValue,
+    this.padding,
     this.heights,
     this.title,
     this.hintTexts,
@@ -116,7 +117,7 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
                             );
                           }
                         : null,
-                    padding: EdgeInsets.only(
+                    padding: widget.padding??EdgeInsets.only(
                         left: 15.h, right: 10.h, top: 10.h, bottom: 10.h),
                     hint: Padding(
                       padding: EdgeInsets.only(left: 3.w),
