@@ -1,22 +1,25 @@
 import 'package:flutter/material.dart';
 
-class AppColors {
-  static const Color white = Colors.white;
-  static const Color transparent = Colors.transparent;
-  static const Color black = Colors.black;
-  static const Color red = Colors.red;
-  static Color primaryColor = Colors.black;
-  static Color yellow = Colors.yellow;
-  static Color green = Colors.green;
-  static Color blueMain = const Color(0xFF0887FC);
-  static Color textColor = Colors.black87;
+// ignore: non_constant_identifier_names
+final BaseColor = BaseColorsClass();
 
-  static Color hintColor = const Color(0xFF444444);
-  static Color indicatorColor = const Color(0xFF414040);
-  static Color inputFieldBackgroundColor = Colors.grey.shade200;
-  static Color lightGreyColor = Colors.grey.shade300;
-  static Color suffixColor = Colors.grey.shade500;
-  static Color lightYellowColor = const Color(0xFFFEF1E4);
-  static Color lightGreenColor = const Color(0xFFE5F3EA);
-  static Color headerBarColor = const Color(0xFFf6f5f5);
+class BaseColorsClass {
+  final Color white = Colors.white;
+  final Color transparent = Colors.transparent;
+  final Color black = Colors.black;
+  final Color red = Colors.red;
+  final Color primaryColor = Colors.black;
+  final Color yellow = Colors.yellow;
+  final Color green = Colors.green;
+  final Color blueMain = const Color(0xFF0887FC);
+  final Color textColor = Colors.black87;
+
+  final Color hintColor = const Color(0xFF444444);
+  final Color indicatorColor = const Color(0xFF414040);
+  final Color inputFieldBackgroundColor = Colors.grey.shade200;
+  final Color lightGreyColor = Colors.grey.shade300;
+  final Color suffixColor = Colors.grey.shade500;
+  final Color lightYellowColor = const Color(0xFFFEF1E4);
+  final Color lightGreenColor = const Color(0xFFE5F3EA);
+  final Color headerBarColor = const Color(0xFFf6f5f5);
 }

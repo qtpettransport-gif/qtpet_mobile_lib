@@ -225,7 +225,7 @@ Widget password(
       onPressed: onPressedObscure,
       icon: Image.asset(
         obscure ? openEye : closeEye,
-        color: AppColors.hintColor,
+        color: BaseColor.hintColor,
         height: 30.h,
         width: 30.w,
       ),

@@ -23,7 +23,7 @@ class AirportTransportRow extends StatelessWidget {
           textAlign: TextAlign.center,
           style: AppFontStyle.poppinsMedium.copyWith(
             fontSize: 12,
-            color: AppColors.black,
+            color: BaseColor.black,
           ),
         ),
         // 6.toSpace(),
@@ -51,7 +51,7 @@ class AirportTransportRow extends StatelessWidget {
               ),
               Icon(
                 CupertinoIcons.airplane,
-                color: AppColors.blueMain,
+                color: BaseColor.blueMain,
                 size: 20.h,
               )
             ],

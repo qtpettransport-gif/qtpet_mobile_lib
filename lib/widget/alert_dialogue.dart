@@ -65,7 +65,7 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
               padding: EdgeInsets.only(left: 20.w, top: 15, right: 20.w, bottom: 5.h),
               decoration: BoxDecoration(
                 shape: BoxShape.rectangle,
-                color: AppColors.white,
+                color: BaseColor.white,
                 borderRadius: BorderRadius.circular(padding),
               ),
               child: Column(
@@ -78,7 +78,7 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                     textAlign: TextAlign.start,
                     style: AppFontStyle.poppinsMedium.copyWith(
                       fontSize: 18,
-                      color: AppColors.black,
+                      color: BaseColor.black,
                     ),
                   ),
                   SizedBox(
@@ -89,7 +89,7 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                     textAlign: TextAlign.start,
                     style: AppFontStyle.poppinsRegular.copyWith(
                       fontSize: 16,
-                      color: AppColors.hintColor,
+                      color: BaseColor.hintColor,
                     ),
                   ),
                   Container(
@@ -111,7 +111,7 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                         },
                         child: Text(
                           widget.cancel ?? '------',
-                          style: AppFontStyle.poppinsSemiBold.copyWith(fontSize: 15, color: AppColors.blueMain),
+                          style: AppFontStyle.poppinsSemiBold.copyWith(fontSize: 15, color: BaseColor.blueMain),
                         ),
                       ),
                       TextButton(
@@ -125,12 +125,12 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                                   width: 20,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 1.5.w,
-                                    color: AppColors.red,
+                                    color: BaseColor.red,
                                   ),
                                 )
                               : Text(
                                   widget.ok ?? '---',
-                                  style: AppFontStyle.poppinsSemiBold.copyWith(fontSize: 15, color: AppColors.blueMain),
+                                  style: AppFontStyle.poppinsSemiBold.copyWith(fontSize: 15, color: BaseColor.blueMain),
                                 ),
                         ),
                       ),

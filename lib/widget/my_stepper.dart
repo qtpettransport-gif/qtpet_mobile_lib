@@ -29,14 +29,14 @@ class MyStepper extends StatelessWidget {
 
   Widget _circle(bool active) => active
       ? Radio(
-          activeColor: AppColors.blueMain,
+          activeColor: BaseColor.blueMain,
           value: 'value',
           groupValue: 'value',
           onChanged: (value) {},
         )
       // Icon(Icons.radio_button_on,color: BaseColors.blueMain,)
       : CircleAvatar(
-          backgroundColor: active ? AppColors.transparent : const Color(0xFF676666),
+          backgroundColor: active ? BaseColor.transparent : const Color(0xFF676666),
           radius: 10,
         );
 
@@ -79,7 +79,7 @@ class MyStepper extends StatelessWidget {
                 Expanded(
                   child: VerticalDivider(
                     width: 1,
-                    color: dividerIsActive(index) ? AppColors.blueMain : AppColors.indicatorColor.withOpacity(.6),
+                    color: dividerIsActive(index) ? BaseColor.blueMain : BaseColor.indicatorColor.withOpacity(.6),
                   ),
                 ),
             ],
@@ -91,7 +91,7 @@ class MyStepper extends StatelessWidget {
               Text(
                 data.title ?? '',
                 style: AppFontStyle.poppinsMedium.copyWith(
-                  color: data.active ? AppColors.blueMain : AppColors.indicatorColor.withOpacity(.8),
+                  color: data.active ? BaseColor.blueMain : BaseColor.indicatorColor.withOpacity(.8),
                   fontSize: 16,
                   height: 1,
                 ),

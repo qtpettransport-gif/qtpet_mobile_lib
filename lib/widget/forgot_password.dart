@@ -110,7 +110,7 @@ Widget headingWidget(
         onTap: onBackClick,
         child: Icon(
           Icons.arrow_back_ios,
-          color: AppColors.white,
+          color: BaseColor.white,
           size: 24.h,
         ),
       ),
@@ -171,7 +171,7 @@ Widget submitButton(
     onTap: onButtonClick,
     padding: const EdgeInsets.all(8.0),
     buttonText: buttonText,
-    textColor: AppColors.blueMain,
-    backgroundColor: AppColors.white,
+    textColor: BaseColor.blueMain,
+    backgroundColor: BaseColor.white,
   );
 }

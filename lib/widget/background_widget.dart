@@ -17,7 +17,7 @@ Widget backgroundWidget({
         ),
         fit: BoxFit.fill,
       ),
-      color: AppColors.white,
+      color: BaseColor.white,
     ),
     child: Padding(
       padding: padding,

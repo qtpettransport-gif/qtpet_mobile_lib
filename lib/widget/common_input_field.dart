@@ -97,8 +97,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
   DateTime selectedDateTime = DateTime.now();
 
   InputBorder get border => OutlineInputBorder(
-        borderSide: const BorderSide(
-          color: AppColors.transparent,
+        borderSide: BorderSide(
+          color: BaseColor.transparent,
         ),
         borderRadius: widget.borderRadius ?? BorderRadius.circular(50.r),
       );
@@ -150,9 +150,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
             maxLength: widget.maxLength,
             autofocus: widget.autoFocus ?? false,
             validator: widget.validateFunction,
-            cursorColor: widget.cursorColor ?? AppColors.black,
-            textCapitalization:
-                widget.textCapitalization ?? TextCapitalization.none,
+            cursorColor: widget.cursorColor ?? BaseColor.black,
+            textCapitalization: widget.textCapitalization ?? TextCapitalization.none,
             enableInteractiveSelection: true,
             onFieldSubmitted: widget.onFieldSubmitted,
             // scrollPadding:
@@ -174,14 +173,14 @@ class _CustomTextFieldState extends State<CustomTextField> {
             style: widget.textInputTextStyle,
             decoration: InputDecoration(
               filled: true,
-              fillColor: widget.backgroundColor ?? AppColors.white,
+              fillColor: widget.backgroundColor ?? BaseColor.white,
               errorStyle: TextStyle(
                 color: Theme.of(context).colorScheme.error,
                 // fontFamily: FontFamily.INTER_REGULAR,
                 fontSize: 12.sp,
               ),
               suffixIcon: widget.suffixIcon,
-              suffixIconColor: AppColors.suffixColor,
+              suffixIconColor: BaseColor.suffixColor,
               contentPadding: const EdgeInsets.symmetric(horizontal: 15.0),
               hintStyle: widget.hintTextStyle,
               hintText: widget.hintTexts,

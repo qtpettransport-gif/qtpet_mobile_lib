@@ -90,8 +90,8 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
         Container(
           margin: EdgeInsets.only(top: widget.showTitle ? 10.h : 0),
           decoration: BoxDecoration(
-            border: Border.all(color: widget.borderColor ?? AppColors.white),
-            color: widget.backgroundColor ?? AppColors.white,
+            border: Border.all(color: widget.borderColor ?? BaseColor.white),
+            color: widget.backgroundColor ?? BaseColor.white,
             borderRadius:
                 widget.borderRadius ?? BorderRadius.all(Radius.circular(50.r)),
           ),
@@ -128,11 +128,11 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
                     ),
                     icon: Padding(
                       padding: EdgeInsets.only(right: 3.w),
-                      child: const Align(
+                      child:  Align(
                         alignment: Alignment.centerRight,
                         child: Icon(
                           Icons.keyboard_arrow_down_rounded,
-                          color: AppColors.black,
+                          color: BaseColor.black,
                           size: 30,
                         ),
                       ),

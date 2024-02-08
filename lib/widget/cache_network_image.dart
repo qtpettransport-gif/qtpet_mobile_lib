@@ -6,12 +6,12 @@ Widget commonCachedNetwork(String image) {
   return CachedNetworkImage(
     fit: BoxFit.cover,
     imageUrl: image,
-    placeholder: (context, url) => const Center(
+    placeholder: (context, url) => Center(
         child: SizedBox(
       height: 15.0,
       width: 15.0,
       child: CircularProgressIndicator(
-        color: AppColors.white,
+        color: BaseColor.white,
         strokeWidth: 1,
       ),
     )),

@@ -173,8 +173,8 @@ Widget indicatorWidget(
         ),
         decoration: BoxDecoration(
             color: currentPage == index
-                ? AppColors.blueMain
-                : AppColors.lightGreyColor,
+                ? BaseColor.blueMain
+                : BaseColor.lightGreyColor,
             shape: BoxShape.circle),
       ),
     ),
@@ -190,8 +190,8 @@ Widget nextButton(
     onTap: handelNext,
     padding: const EdgeInsets.all(8.0),
     buttonText: buttonText,
-    textColor: AppColors.white,
-    backgroundColor: AppColors.blueMain,
+    textColor: BaseColor.white,
+    backgroundColor: BaseColor.blueMain,
     textStyle: nextButtonStyle,
   );
 }

@@ -5,30 +5,30 @@ class AppFontStyle {
   static const String poppins = 'packages/qtpet_mobile_lib/Poppins';
 
   ///poppins
-  static const poppinsBold = TextStyle(
+  static final poppinsBold = TextStyle(
     fontFamily: poppins,
     fontSize: 30.0,
     fontWeight: FontWeight.w700,
-    color: AppColors.white,
+    color: BaseColor.white,
   );
-  static const poppinsSemiBold = TextStyle(
+  static final poppinsSemiBold = TextStyle(
     // fontFamily: 'packages/qtpet_mobile_lib/Protest',
     fontFamily: poppins,
     fontSize: 19.0,
     // backgroundColor: AppColors.red,
     fontWeight: FontWeight.w600,
-    color: AppColors.white,
+    color: BaseColor.white,
   );
-  static const poppinsMedium = TextStyle(
+  static final poppinsMedium = TextStyle(
     fontFamily: poppins,
     fontSize: 16.0,
     fontWeight: FontWeight.w500,
-    color: AppColors.white,
+    color: BaseColor.white,
   );
-  static const poppinsRegular = TextStyle(
+  static final poppinsRegular = TextStyle(
     fontFamily: poppins,
     fontSize: 13.0,
     fontWeight: FontWeight.w400,
-    color: AppColors.white,
+    color: BaseColor.white,
   );
 }
