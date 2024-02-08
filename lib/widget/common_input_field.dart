@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:qtpet_mobile_lib/constant/color.dart';
 
+import '../constant/font_style.dart';
+
 // ignore: must_be_immutable
 class CustomTextField extends StatefulWidget {
   final TextEditingController? controller;
@@ -20,12 +22,12 @@ class CustomTextField extends StatefulWidget {
   bool isDigitOnly = false;
   bool expands = false;
   final FocusNode? focusNode;
-  TextStyle? textStyles;
+
   final String? hintTexts;
   Function(String)? onChanges;
   TextStyle? textInputTextStyle;
   TextStyle? hintTextStyle;
-  Color? textFieldBackground;
+
   double? width;
   bool showTitle;
   bool isRequired;
@@ -35,6 +37,12 @@ class CustomTextField extends StatefulWidget {
 
   Color? backgroundColor;
   Color? borderColor;
+  Color? titleColor;
+  Color? inputFieldTextColor;
+  Color? hintTextColor;
+  double? titleFontSize;
+  double? inputFieldTextSize;
+  double? hintTextSize;
   final TextInputAction? textInputAction;
   BorderRadius? borderRadius;
   Color? cursorColor;
@@ -62,12 +70,10 @@ class CustomTextField extends StatefulWidget {
     this.keyBordType = TextInputType.text,
     this.inputFormatters,
     this.textAligns,
-    this.textStyles,
     this.hintTexts,
     this.onChanges,
     this.textInputTextStyle,
     this.hintTextStyle,
-    this.textFieldBackground,
     this.width,
     this.showTitle = false,
     this.isRequired = false,
@@ -114,12 +120,21 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 textAlign: TextAlign.start,
                 text: TextSpan(
                   text: widget.title ?? "",
-                  style: widget.titleStyle,
+                  style: widget.titleStyle ??
+                      AppFontStyle.poppinsMedium.copyWith(
+                        fontSize: widget.titleFontSize ?? 15,
+                        color: widget.titleColor ?? BaseColor.white,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                   children: <TextSpan>[
                     widget.isRequired
                         ? TextSpan(
                             text: "*",
-                            style: widget.spanStyle,
+                            style: widget.spanStyle ??
+                                AppFontStyle.poppinsBold.copyWith(
+                                  color: BaseColor.red,
+                                  fontSize: 15.0,
+                                ),
                           )
                         : const TextSpan(),
                   ],
@@ -130,13 +145,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
           margin: EdgeInsets.only(
             top: widget.showTitle ? 10.h : 0,
           ),
-          // decoration: BoxDecoration(
-          //   border: Border.all(
-          //     color: widget.borderColor ?? AppColors.transparent,
-          //   ),
-          //   // color: widget.backgroundColor ?? AppColors.white,
-          //   borderRadius: widget.borderRadius ?? BorderRadius.circular(50.r),
-          // ),
           height: widget.heights ?? 60.h,
           width: widget.width ?? double.infinity,
           // clipBehavior: Clip.hardEdge,
@@ -151,7 +159,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
             autofocus: widget.autoFocus ?? false,
             validator: widget.validateFunction,
             cursorColor: widget.cursorColor ?? BaseColor.black,
-            textCapitalization: widget.textCapitalization ?? TextCapitalization.none,
+            textCapitalization:
+                widget.textCapitalization ?? TextCapitalization.none,
             enableInteractiveSelection: true,
             onFieldSubmitted: widget.onFieldSubmitted,
             // scrollPadding:
@@ -170,19 +179,24 @@ class _CustomTextFieldState extends State<CustomTextField> {
             obscureText: widget.obscureText,
             controller: widget.controller,
             textInputAction: widget.textInputAction,
-            style: widget.textInputTextStyle,
+            style: widget.textInputTextStyle ??
+                AppFontStyle.poppinsMedium.copyWith(
+                  color: widget.inputFieldTextColor ?? BaseColor.textColor,
+                  overflow: TextOverflow.clip,
+                  fontSize: widget.inputFieldTextSize ?? 16.0,
+                ),
             decoration: InputDecoration(
               filled: true,
               fillColor: widget.backgroundColor ?? BaseColor.white,
-              errorStyle: TextStyle(
-                color: Theme.of(context).colorScheme.error,
-                // fontFamily: FontFamily.INTER_REGULAR,
-                fontSize: 12.sp,
-              ),
               suffixIcon: widget.suffixIcon,
               suffixIconColor: BaseColor.suffixColor,
               contentPadding: const EdgeInsets.symmetric(horizontal: 15.0),
-              hintStyle: widget.hintTextStyle,
+              hintStyle: widget.hintTextStyle ??
+                  AppFontStyle.poppinsMedium.copyWith(
+                    color: widget.hintTextColor ?? BaseColor.hintColor,
+                    overflow: TextOverflow.clip,
+                    fontSize: widget.hintTextSize ?? 16.0,
+                  ),
               hintText: widget.hintTexts,
               border: border,
               focusedBorder: border,
