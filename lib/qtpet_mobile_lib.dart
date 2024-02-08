@@ -16,3 +16,4 @@ export 'widget/airport_transport_row.dart';
 export 'constant/font_style.dart';
 export 'widget/my_stepper.dart';
 export 'widget/qt_smart_refresher.dart';
+export 'widget/alert_dialogue.dart';
