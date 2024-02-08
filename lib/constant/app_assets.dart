@@ -1,5 +1,5 @@
 class BaseSvgClass {
-  static const String _svgPath = 'assets/svgs';
+  static const String _svgPath = 'packages/qtpet_mobile_lib/assets/svgs';
   final String airplaneLanding = '$_svgPath/airplane-landing.svg';
   final String airplaneTackOff = '$_svgPath/airplane-tack-off.svg';
 }
