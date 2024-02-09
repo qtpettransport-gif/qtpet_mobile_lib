@@ -19,7 +19,7 @@ Widget forgotPasswordWidget({
   required String hintTexts,
   void Function(String)? onFieldSubmitted,
   FocusNode? emailFocus,
-  required TextStyle buttonTextStyle,
+
   required bool buttonLoading,
   dynamic Function()? onButtonClick,
   required String buttonText,
@@ -72,7 +72,7 @@ Widget forgotPasswordWidget({
                   height: 50.h,
                 ),
                 submitButton(
-                  buttonTextStyle,
+
                   buttonLoading,
                   onButtonClick,
                   buttonText,
@@ -144,16 +144,16 @@ Widget inputFieldWidget(
 }
 
 Widget submitButton(
-  TextStyle buttonTextStyle,
+
   bool buttonLoading,
   dynamic Function()? onButtonClick,
   String buttonText,
 ) {
   return commonButton(
-    textStyle: buttonTextStyle,
+
     loading: buttonLoading,
     onTap: onButtonClick,
-    padding: const EdgeInsets.all(8.0),
+    // padding: const EdgeInsets.all(8.0),
     buttonText: buttonText,
     textColor: BaseColor.blueMain,
     backgroundColor: BaseColor.white,

@@ -6,19 +6,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constant/color.dart';
 import '../constant/custom_button.dart';
+import '../constant/font_style.dart';
 import 'common_input_field.dart';
 
 Widget signInWidget({
   required ScrollBehavior behavior,
   required String logo,
   required String qtPet,
-  required TextStyle qtPetStyle,
   required String transport,
-  required TextStyle transportStyle,
   required String signIn,
-  required TextStyle signInStyle,
   required String loginToContinue,
-  required TextStyle loginToContinueStyle,
   required TextEditingController? emailController,
   required String emailHint,
   required String emailTitle,
@@ -35,8 +32,6 @@ Widget signInWidget({
   required Function()? onPressedObscure,
   required Function()? onForgotPassword,
   required String forgotPasswordText,
-  required TextStyle? forgotPasswordStyle,
-  required TextStyle? signInButtonStyle,
   required bool signInLoading,
   required Function()? onSignIn,
   required String signInButtonText,
@@ -46,9 +41,6 @@ Widget signInWidget({
   required String orConnectWith,
   required bool isSocialLogin,
   required Widget socialLoginWidget,
-  TextStyle? noAccountStyle,
-  TextStyle? noAccountStyle2,
-  TextStyle? noAccountStyle3,
 }) {
   return ScrollConfiguration(
     behavior: behavior,
@@ -71,12 +63,16 @@ Widget signInWidget({
           Text(
             qtPet,
             textAlign: TextAlign.center,
-            style: qtPetStyle,
+            style: AppFontStyle.poppinsBold.copyWith(
+              fontSize: 25.0,
+            ),
           ),
           Text(
             transport,
             textAlign: TextAlign.center,
-            style: transportStyle,
+            style: AppFontStyle.poppinsBold.copyWith(
+              fontSize: 25.0,
+            ),
           ),
           SizedBox(
             height: 40.h,
@@ -84,12 +80,16 @@ Widget signInWidget({
           Text(
             signIn,
             textAlign: TextAlign.center,
-            style: signInStyle,
+            style: AppFontStyle.poppinsRegular.copyWith(
+              fontSize: 20,
+            ),
           ),
           Text(
             loginToContinue,
             textAlign: TextAlign.center,
-            style: loginToContinueStyle,
+            style: AppFontStyle.poppinsRegular.copyWith(
+              fontSize: 15,
+            ),
           ),
           SizedBox(
             height: 20.h,
@@ -121,13 +121,11 @@ Widget signInWidget({
           forgotPassword(
             onForgotPassword,
             forgotPasswordText,
-            forgotPasswordStyle,
           ),
           SizedBox(
             height: 30.h,
           ),
           signInButton(
-            signInButtonStyle,
             signInLoading,
             onSignIn,
             signInButtonText,
@@ -139,13 +137,16 @@ Widget signInWidget({
             noAccountText,
             onNoAccountClick,
             clickableSignUp,
-            noAccountStyle,
-            noAccountStyle2,
           ),
           isSocialLogin == true
               ? Column(
                   children: [
-                    Text("\n\n$orConnectWith", style: noAccountStyle3),
+                    Text(
+                      "\n\n$orConnectWith",
+                      style: AppFontStyle.poppinsRegular.copyWith(
+                        fontSize: 13,
+                      ),
+                    ),
                     const SizedBox(
                       height: 20.0,
                     ),
@@ -201,7 +202,7 @@ Widget password(
       onPressed: onPressedObscure,
       icon: Image.asset(
         obscure ? openEye : closeEye,
-        color: BaseColor.hintColor,
+        color: BaseColor.suffixIconColor,
         height: 30.h,
         width: 30.w,
       ),
@@ -220,7 +221,6 @@ Widget password(
 Widget forgotPassword(
   Function()? onForgotPassword,
   String forgotPasswordText,
-  TextStyle? forgotPasswordStyle,
 ) {
   return Align(
     alignment: Alignment.centerRight,
@@ -229,23 +229,24 @@ Widget forgotPassword(
       child: Text(
         forgotPasswordText,
         textAlign: TextAlign.right,
-        style: forgotPasswordStyle,
+        style: AppFontStyle.poppinsRegular.copyWith(
+          fontSize: 14,
+          color: BaseColor.yellow,
+        ),
       ),
     ),
   );
 }
 
 Widget signInButton(
-  TextStyle? signInButtonStyle,
   bool signInLoading,
   Function()? onSignIn,
   String signInButtonText,
 ) {
   return commonButton(
-    textStyle: signInButtonStyle,
     loading: signInLoading,
     onTap: onSignIn,
-    padding: const EdgeInsets.all(8.0),
+    // padding: const EdgeInsets.all(8.0),
     buttonText: signInButtonText,
   );
 }
@@ -254,19 +255,20 @@ Widget noAccountWidget(
   String noAccountText,
   void Function()? onNoAccountClick,
   String clickableSignUp,
-  TextStyle? noAccountStyle,
-  TextStyle? noAccountStyle2,
 ) {
   return RichText(
     textAlign: TextAlign.center,
     text: TextSpan(
       text: noAccountText,
-      style: noAccountStyle,
+      style: AppFontStyle.poppinsRegular.copyWith(fontSize: 15),
       children: <TextSpan>[
         TextSpan(
           recognizer: TapGestureRecognizer()..onTap = onNoAccountClick,
           text: clickableSignUp,
-          style: noAccountStyle2,
+          style: AppFontStyle.poppinsBold.copyWith(
+            fontSize: 15,
+            color: BaseColor.yellow,
+          ),
         ),
       ],
     ),

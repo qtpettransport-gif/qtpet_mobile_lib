@@ -14,7 +14,8 @@ class BaseColorsClass {
   final Color blueMain = const Color(0xFF0887FC);
   final Color textColor = Colors.black87;
 
-  final Color hintColor = const Color(0xFF444444);
+  final Color suffixIconColor = const Color(0xFF444444);
+  final Color hintColor = const Color(0xFFABA1A2);
   final Color indicatorColor = const Color(0xFF414040);
   final Color inputFieldBackgroundColor = Colors.grey.shade200;
   final Color lightGreyColor = Colors.grey.shade300;

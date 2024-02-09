@@ -188,11 +188,11 @@ Widget nextButton(
 ) {
   return commonButton(
     onTap: handelNext,
-    padding: const EdgeInsets.all(8.0),
+    // padding: const EdgeInsets.all(8.0),
     buttonText: buttonText,
     textColor: BaseColor.white,
     backgroundColor: BaseColor.blueMain,
-    textStyle: nextButtonStyle,
+
   );
 }
 

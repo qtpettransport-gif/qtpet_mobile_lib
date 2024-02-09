@@ -180,7 +180,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
             style: AppFontStyle.poppinsMedium.copyWith(
               color: widget.inputFieldTextColor ?? BaseColor.textColor,
               overflow: TextOverflow.clip,
-              fontSize: widget.inputFieldTextSize ?? 16.0,
+              fontSize: widget.inputFieldTextSize ?? 15.0,
             ),
             decoration: InputDecoration(
               filled: true,
@@ -188,10 +188,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
               suffixIcon: widget.suffixIcon,
               suffixIconColor: BaseColor.suffixColor,
               contentPadding: const EdgeInsets.symmetric(horizontal: 15.0),
-              hintStyle: AppFontStyle.poppinsMedium.copyWith(
+              hintStyle: AppFontStyle.poppinsRegular.copyWith(
                 color: widget.hintTextColor ?? BaseColor.hintColor,
                 overflow: TextOverflow.clip,
-                fontSize: widget.hintTextSize ?? 16.0,
+                fontSize: widget.hintTextSize ?? 15.0,
               ),
               hintText: widget.hintTexts,
               border: border,

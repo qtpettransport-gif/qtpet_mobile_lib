@@ -138,10 +138,10 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
                       padding: EdgeInsets.only(left: 3.w),
                       child: Text(
                         widget.hintTexts ?? "",
-                        style: AppFontStyle.poppinsMedium.copyWith(
+                        style: AppFontStyle.poppinsRegular.copyWith(
                           color: widget.hintTextColor ?? BaseColor.hintColor,
                           overflow: TextOverflow.clip,
-                          fontSize: widget.hintTextSize ?? 16.0,
+                          fontSize: widget.hintTextSize ?? 15.0,
                         ),
                       ),
                     ),
@@ -175,7 +175,7 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
                                   color: widget.inputFieldTextColor ??
                                       BaseColor.textColor,
                                   overflow: TextOverflow.clip,
-                                  fontSize: widget.inputFieldTextSize ?? 16.0,
+                                  fontSize: widget.inputFieldTextSize ?? 15.0,
                                 )),
                           ),
                         );
@@ -195,7 +195,7 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
                                   color: widget.inputFieldTextColor ??
                                       BaseColor.textColor,
                                   overflow: TextOverflow.clip,
-                                  fontSize: widget.inputFieldTextSize ?? 16.0,
+                                  fontSize: widget.inputFieldTextSize ?? 15.0,
                                 )),
                           ),
                         );
