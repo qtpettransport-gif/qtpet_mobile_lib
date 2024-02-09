@@ -60,17 +60,21 @@ import 'font_style.dart';
 Widget commonButton({
   double? height,
   double? width,
+  bool fullWidth = true,
+  EdgeInsetsGeometry? margin,
   required String buttonText,
   required Function()? onTap,
   Color? textColor,
+  FontWeight? textWeight,
   double? textSize,
   Color? backgroundColor,
   double? borderRadius = 50.0,
   bool? loading,
 }) {
-  return SizedBox(
+  return Container(
+    margin: margin,
     height: height ?? 55.h,
-    width: width ?? double.infinity,
+    width: width ?? (fullWidth ? double.maxFinite : null),
     child: ElevatedButton(
       style: ElevatedButton.styleFrom(
         textStyle: AppFontStyle.poppinsMedium.copyWith(
@@ -88,20 +92,21 @@ Widget commonButton({
       onPressed: onTap,
       child: loading == true
           ? SizedBox(
-              height: 20.h,
-              width: 20.h,
-              child: CircularProgressIndicator(
-                strokeWidth: 2.5,
-                color: textColor ?? BaseColor.blueMain,
-              ),
-            )
+        height: 20.h,
+        width: 20.h,
+        child: CircularProgressIndicator(
+          strokeWidth: 2.5,
+          color: textColor ?? BaseColor.blueMain,
+        ),
+      )
           : Text(
-              buttonText,
-              style: AppFontStyle.poppinsSemiBold.copyWith(
-                color: textColor ?? BaseColor.blueMain,
-                fontSize: textSize ?? 15.0,
-              ),
-            ),
+        buttonText,
+        style: AppFontStyle.poppinsSemiBold.copyWith(
+          color: textColor ?? BaseColor.blueMain,
+          fontWeight: textWeight,
+          fontSize: textSize ?? 15.0,
+        ),
+      ),
     ),
   );
 }
