@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constant/color.dart';
+import '../constant/font_style.dart';
 
 // ignore: must_be_immutable
 class CustomDropDown<T> extends StatefulWidget {
@@ -16,8 +17,6 @@ class CustomDropDown<T> extends StatefulWidget {
 
   final String? hintTexts;
 
-  final TextStyle textInputTextStyle;
-  final TextStyle hintTextStyle;
   final double? width;
   final bool showTitle;
   final bool isRequired;
@@ -31,8 +30,12 @@ class CustomDropDown<T> extends StatefulWidget {
 
   // final Function(T) onChanged;
   final ValueChanged<T?> onChanged;
-  final TextStyle? titleStyle;
-  final TextStyle? spanStyle;
+  double? titleFontSize;
+  Color? titleColor;
+  Color? hintTextColor;
+  double? hintTextSize;
+  Color? inputFieldTextColor;
+  double? inputFieldTextSize;
 
   CustomDropDown({
     this.selectedValue,
@@ -40,8 +43,6 @@ class CustomDropDown<T> extends StatefulWidget {
     this.heights,
     this.title,
     this.hintTexts,
-    required this.textInputTextStyle,
-    required this.hintTextStyle,
     this.width,
     this.showTitle = false,
     this.isRequired = false,
@@ -51,8 +52,12 @@ class CustomDropDown<T> extends StatefulWidget {
     this.borderRadius,
     required this.itemList,
     required this.onChanged,
-    required this.titleStyle,
-    required this.spanStyle,
+    this.titleFontSize,
+    this.titleColor,
+    this.hintTextColor,
+    this.hintTextSize,
+    this.inputFieldTextSize,
+    this.inputFieldTextColor,
   }) : super(key: key);
 
   @override
@@ -64,7 +69,7 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
 
   @override
   initState() {
-    print('T type $T');
+    log('T type $T');
     super.initState();
   }
 
@@ -78,10 +83,19 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
                 textAlign: TextAlign.start,
                 text: TextSpan(
                   text: widget.title ?? "",
-                  style: widget.titleStyle,
+                  style: AppFontStyle.poppinsMedium.copyWith(
+                    fontSize: widget.titleFontSize ?? 15,
+                    color: widget.titleColor ?? BaseColor.white,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   children: <TextSpan>[
                     widget.isRequired
-                        ? TextSpan(text: "*", style: widget.spanStyle)
+                        ? TextSpan(
+                            text: "*",
+                            style: AppFontStyle.poppinsBold.copyWith(
+                              color: BaseColor.red,
+                              fontSize: 15.0,
+                            ))
                         : const TextSpan(),
                   ],
                 ),
@@ -117,18 +131,23 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
                             );
                           }
                         : null,
-                    padding: widget.padding??EdgeInsets.only(
-                        left: 15.h, right: 10.h, top: 10.h, bottom: 10.h),
+                    padding: widget.padding ??
+                        EdgeInsets.only(
+                            left: 15.h, right: 10.h, top: 10.h, bottom: 10.h),
                     hint: Padding(
                       padding: EdgeInsets.only(left: 3.w),
                       child: Text(
                         widget.hintTexts ?? "",
-                        style: widget.hintTextStyle,
+                        style: AppFontStyle.poppinsMedium.copyWith(
+                          color: widget.hintTextColor ?? BaseColor.hintColor,
+                          overflow: TextOverflow.clip,
+                          fontSize: widget.hintTextSize ?? 16.0,
+                        ),
                       ),
                     ),
                     icon: Padding(
                       padding: EdgeInsets.only(right: 3.w),
-                      child:  Align(
+                      child: Align(
                         alignment: Alignment.centerRight,
                         child: Icon(
                           Icons.keyboard_arrow_down_rounded,
@@ -152,7 +171,12 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
                             alignment: Alignment.centerLeft,
                             child: Text(widget.selectedValue?.toString() ?? '',
                                 textAlign: TextAlign.left,
-                                style: widget.textInputTextStyle),
+                                style: AppFontStyle.poppinsMedium.copyWith(
+                                  color: widget.inputFieldTextColor ??
+                                      BaseColor.textColor,
+                                  overflow: TextOverflow.clip,
+                                  fontSize: widget.inputFieldTextSize ?? 16.0,
+                                )),
                           ),
                         );
                       }).toList();
@@ -167,7 +191,12 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
                                 textAlign: TextAlign.left,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: widget.textInputTextStyle),
+                                style: AppFontStyle.poppinsMedium.copyWith(
+                                  color: widget.inputFieldTextColor ??
+                                      BaseColor.textColor,
+                                  overflow: TextOverflow.clip,
+                                  fontSize: widget.inputFieldTextSize ?? 16.0,
+                                )),
                           ),
                         );
                       },

@@ -37,9 +37,10 @@ class CustomTextField extends StatefulWidget {
   Color? borderColor;
   Color? titleColor;
   Color? inputFieldTextColor;
+  double? inputFieldTextSize;
   Color? hintTextColor;
   double? titleFontSize;
-  double? inputFieldTextSize;
+
   double? hintTextSize;
   final TextInputAction? textInputAction;
   BorderRadius? borderRadius;
@@ -86,6 +87,12 @@ class CustomTextField extends StatefulWidget {
     this.validateFunction,
     this.maxLength,
     this.initialValue,
+    this.titleFontSize,
+    this.hintTextColor,
+    this.hintTextSize,
+    this.inputFieldTextColor,
+    this.inputFieldTextSize,
+    this.titleColor,
   }) : super(key: key);
 
   @override
