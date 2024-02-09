@@ -15,10 +15,6 @@ Widget forgotPasswordWidget({
   TextStyle? forgotPasswordStyle,
   required String informationText,
   TextStyle? infoStyle,
-  TextStyle? titleStyle,
-  TextStyle? spanStyle,
-  TextStyle? textInputTextStyle,
-  TextStyle? hintTextStyle,
   required TextEditingController emailController,
   required String hintTexts,
   void Function(String)? onFieldSubmitted,
@@ -67,10 +63,6 @@ Widget forgotPasswordWidget({
                   height: 50.h,
                 ),
                 inputFieldWidget(
-                  titleStyle,
-                  spanStyle,
-                  textInputTextStyle,
-                  hintTextStyle,
                   emailController,
                   hintTexts,
                   onFieldSubmitted,
@@ -133,10 +125,6 @@ Widget infoWidget(String informationText, TextStyle? infoStyle) {
 }
 
 Widget inputFieldWidget(
-  TextStyle? titleStyle,
-  TextStyle? spanStyle,
-  TextStyle? textInputTextStyle,
-  TextStyle? hintTextStyle,
   TextEditingController emailController,
   String hintTexts,
   void Function(String)? onFieldSubmitted,
@@ -144,10 +132,6 @@ Widget inputFieldWidget(
 ) {
   return CustomTextField(
     textInputAction: TextInputAction.done,
-    titleStyle: titleStyle,
-    spanStyle: spanStyle,
-    textInputTextStyle: textInputTextStyle,
-    hintTextStyle: hintTextStyle,
     suffixIcon: const Icon(Icons.email_outlined),
     controller: emailController,
     hintTexts: hintTexts,

@@ -25,8 +25,6 @@ class CustomTextField extends StatefulWidget {
 
   final String? hintTexts;
   Function(String)? onChanges;
-  TextStyle? textInputTextStyle;
-  TextStyle? hintTextStyle;
 
   double? width;
   bool showTitle;
@@ -50,8 +48,7 @@ class CustomTextField extends StatefulWidget {
   final void Function(String)? onFieldSubmitted;
   final dynamic suffixIcon;
   final dynamic validateFunction;
-  TextStyle? titleStyle;
-  TextStyle? spanStyle;
+
   int? maxLength;
   String? initialValue;
 
@@ -72,8 +69,6 @@ class CustomTextField extends StatefulWidget {
     this.textAligns,
     this.hintTexts,
     this.onChanges,
-    this.textInputTextStyle,
-    this.hintTextStyle,
     this.width,
     this.showTitle = false,
     this.isRequired = false,
@@ -89,8 +84,6 @@ class CustomTextField extends StatefulWidget {
     this.borderRadius,
     this.cursorColor,
     this.validateFunction,
-    this.titleStyle,
-    this.spanStyle,
     this.maxLength,
     this.initialValue,
   }) : super(key: key);
@@ -120,21 +113,19 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 textAlign: TextAlign.start,
                 text: TextSpan(
                   text: widget.title ?? "",
-                  style: widget.titleStyle ??
-                      AppFontStyle.poppinsMedium.copyWith(
-                        fontSize: widget.titleFontSize ?? 15,
-                        color: widget.titleColor ?? BaseColor.white,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                  style: AppFontStyle.poppinsMedium.copyWith(
+                    fontSize: widget.titleFontSize ?? 15,
+                    color: widget.titleColor ?? BaseColor.white,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   children: <TextSpan>[
                     widget.isRequired
                         ? TextSpan(
                             text: "*",
-                            style: widget.spanStyle ??
-                                AppFontStyle.poppinsBold.copyWith(
-                                  color: BaseColor.red,
-                                  fontSize: 15.0,
-                                ),
+                            style: AppFontStyle.poppinsBold.copyWith(
+                              color: BaseColor.red,
+                              fontSize: 15.0,
+                            ),
                           )
                         : const TextSpan(),
                   ],
@@ -179,24 +170,22 @@ class _CustomTextFieldState extends State<CustomTextField> {
             obscureText: widget.obscureText,
             controller: widget.controller,
             textInputAction: widget.textInputAction,
-            style: widget.textInputTextStyle ??
-                AppFontStyle.poppinsMedium.copyWith(
-                  color: widget.inputFieldTextColor ?? BaseColor.textColor,
-                  overflow: TextOverflow.clip,
-                  fontSize: widget.inputFieldTextSize ?? 16.0,
-                ),
+            style: AppFontStyle.poppinsMedium.copyWith(
+              color: widget.inputFieldTextColor ?? BaseColor.textColor,
+              overflow: TextOverflow.clip,
+              fontSize: widget.inputFieldTextSize ?? 16.0,
+            ),
             decoration: InputDecoration(
               filled: true,
               fillColor: widget.backgroundColor ?? BaseColor.white,
               suffixIcon: widget.suffixIcon,
               suffixIconColor: BaseColor.suffixColor,
               contentPadding: const EdgeInsets.symmetric(horizontal: 15.0),
-              hintStyle: widget.hintTextStyle ??
-                  AppFontStyle.poppinsMedium.copyWith(
-                    color: widget.hintTextColor ?? BaseColor.hintColor,
-                    overflow: TextOverflow.clip,
-                    fontSize: widget.hintTextSize ?? 16.0,
-                  ),
+              hintStyle: AppFontStyle.poppinsMedium.copyWith(
+                color: widget.hintTextColor ?? BaseColor.hintColor,
+                overflow: TextOverflow.clip,
+                fontSize: widget.hintTextSize ?? 16.0,
+              ),
               hintText: widget.hintTexts,
               border: border,
               focusedBorder: border,

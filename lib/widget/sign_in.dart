@@ -46,10 +46,6 @@ Widget signInWidget({
   required String orConnectWith,
   required bool isSocialLogin,
   required Widget socialLoginWidget,
-  TextStyle? textInputTextStyle,
-  TextStyle? hintTextStyle,
-  TextStyle? titleStyle,
-  TextStyle? spanStyle,
   TextStyle? noAccountStyle,
   TextStyle? noAccountStyle2,
   TextStyle? noAccountStyle3,
@@ -104,10 +100,6 @@ Widget signInWidget({
             emailTitle,
             onEmailFieldSubmitted,
             emailFocus,
-            textInputTextStyle,
-            hintTextStyle,
-            titleStyle,
-            spanStyle,
           ),
           SizedBox(
             height: 20.h,
@@ -122,10 +114,6 @@ Widget signInWidget({
             openEye,
             closeEye,
             onPressedObscure,
-            textInputTextStyle,
-            hintTextStyle,
-            titleStyle,
-            spanStyle,
           ),
           SizedBox(
             height: 8.h,
@@ -177,10 +165,6 @@ Widget email(
   String emailTitle,
   Function(String)? onEmailFieldSubmitted,
   FocusNode emailFocus,
-  TextStyle? textInputTextStyle,
-  TextStyle? hintTextStyle,
-  TextStyle? titleStyle,
-  TextStyle? spanStyle,
 ) {
   return CustomTextField(
     title: emailTitle,
@@ -194,10 +178,6 @@ Widget email(
     focusNode: emailFocus,
     onChanges: (value) {},
     validateFunction: (value) {},
-    textInputTextStyle: textInputTextStyle,
-    hintTextStyle: hintTextStyle,
-    titleStyle: titleStyle,
-    spanStyle: spanStyle,
   );
 }
 
@@ -211,10 +191,6 @@ Widget password(
   String openEye,
   String closeEye,
   Function()? onPressedObscure,
-  TextStyle? textInputTextStyle,
-  TextStyle? hintTextStyle,
-  TextStyle? titleStyle,
-  TextStyle? spanStyle,
 ) {
   return CustomTextField(
     title: passwordTitle,
@@ -238,10 +214,6 @@ Widget password(
     onChanges: (value) {},
     obscureText: obscure,
     validateFunction: (value) {},
-    textInputTextStyle: textInputTextStyle,
-    hintTextStyle: hintTextStyle,
-    titleStyle: titleStyle,
-    spanStyle: spanStyle,
   );
 }
 
