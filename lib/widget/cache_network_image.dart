@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../constant/color.dart';
 
-Widget commonCachedNetwork(String image) {
+Widget commonCachedNetwork(String image, {Color? loaderColor}) {
   return CachedNetworkImage(
     fit: BoxFit.cover,
     imageUrl: image,
@@ -11,7 +11,7 @@ Widget commonCachedNetwork(String image) {
       height: 15.0,
       width: 15.0,
       child: CircularProgressIndicator(
-        color: BaseColor.white,
+        color: loaderColor ?? BaseColor.white,
         strokeWidth: 1,
       ),
     )),

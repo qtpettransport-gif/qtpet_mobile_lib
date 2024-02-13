@@ -147,10 +147,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
           width: widget.width ?? double.infinity,
           // clipBehavior: Clip.hardEdge,
           alignment: Alignment.centerLeft,
-          padding: EdgeInsets.only(
-            left: 6.w,
-            right: 4.w,
-          ),
           child: TextFormField(
             initialValue: widget.initialValue,
             maxLength: widget.maxLength,
