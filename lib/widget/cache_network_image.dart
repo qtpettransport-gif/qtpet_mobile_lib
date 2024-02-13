@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../constant/color.dart';
 
-Widget commonCachedNetwork(String image, Color? loaderColor) {
+Widget commonCachedNetwork(String image, {Color? loaderColor}) {
   return CachedNetworkImage(
     fit: BoxFit.cover,
     imageUrl: image,
