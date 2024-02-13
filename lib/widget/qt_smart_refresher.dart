@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:qtpet_mobile_lib/qtpet_mobile_lib.dart';
+import 'package:qtpet_mobile_lib/widget/app_loader.dart';
 export 'package:pull_to_refresh/pull_to_refresh.dart';
+
 class QTSmartRefresher extends StatelessWidget {
   const QTSmartRefresher({
     Key? key,
@@ -12,7 +15,7 @@ class QTSmartRefresher extends StatelessWidget {
   }) : super(key: key);
   final Widget? child;
   final RefreshController refreshCtr;
-  final Future<bool> Function() onRefresh, onLoadMore;
+  final Future Function() onRefresh, onLoadMore;
   final bool showNoData;
 
   @override
@@ -20,33 +23,53 @@ class QTSmartRefresher extends StatelessWidget {
     return SmartRefresher(
       controller: refreshCtr,
       enablePullUp: true,
-      onRefresh: _onRefresh,
-      onLoading: _onLoadMore,
+      onRefresh: onRefresh,
+      onLoading: onLoadMore,
       footer: CustomFooter(
         // height: refreshCtr.footerStatus == LoadStatus.idle?10:55,
         builder: (BuildContext context, LoadStatus? mode) {
+          final style = AppFontStyle.poppinsMedium.copyWith(
+            fontSize: 14,
+            color: BaseColor.black,
+          );
           Widget? body;
           switch (mode) {
             case null:
               break;
             case LoadStatus.idle:
-              body = const Text("pull up load");
+              body = Text(
+                "pull up load",
+                style: style,
+              );
               break;
             case LoadStatus.canLoading:
-              body = const Text("release to load more");
+              body = Text(
+                "release to load more",
+                style: style,
+              );
               break;
             case LoadStatus.loading:
-              body = const CircularProgressIndicator();
+              // body = const CircularProgressIndicator();
+              body = const AppLoader();
               break;
             case LoadStatus.noMore:
-              if (showNoData) body = const Text("No more Data");
+              if (showNoData) {
+                body = Text(
+                  "No more Data",
+                  style: style,
+                );
+              }
               break;
             case LoadStatus.failed:
               body = InkWell(
-                  onTap: () {
-                    refreshCtr.requestLoading();
-                  },
-                  child: const Text("Load Failed!Click retry!"));
+                onTap: () {
+                  refreshCtr.requestLoading();
+                },
+                child: Text(
+                  "Load Failed!Click retry!",
+                  style: style,
+                ),
+              );
               break;
           }
           return SizedBox(
@@ -60,16 +83,19 @@ class QTSmartRefresher extends StatelessWidget {
     );
   }
 
-  void _onRefresh() async {
-    final apiResult = await onRefresh();
-    if (apiResult) {
-      refreshCtr.refreshCompleted();
-      refreshCtr.resetNoData();
-    }
-  }
-
-  void _onLoadMore() async {
-    final apiResult = await onLoadMore();
-    if (apiResult) refreshCtr.loadComplete();
-  }
+// void _onRefresh() async {
+//   final apiResult = await onRefresh();
+//   if (apiResult) {
+//     refreshCtr.refreshCompleted();
+//     refreshCtr.resetNoData();
+//   }else{
+//     refreshCtr.refreshFailed();
+//   }
+// }
+//
+// void _onLoadMore() async {
+//   final apiResult = await onLoadMore();
+//   if (apiResult) refreshCtr.loadComplete();
+//   else refreshCtr.loadFailed();
+// }
 }
