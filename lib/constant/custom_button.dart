@@ -67,9 +67,10 @@ Widget commonButton({
   Color? textColor,
   FontWeight? textWeight,
   double? textSize,
-  Color? backgroundColor,
+  Color? backgroundColor, Color? disabledBackgroundColor,
   double? borderRadius = 50.0,
   bool? loading,
+  bool enable = true,
 }) {
   return Container(
     margin: margin,
@@ -83,13 +84,14 @@ Widget commonButton({
         ),
         alignment: Alignment.center,
         backgroundColor: backgroundColor,
+        disabledBackgroundColor: disabledBackgroundColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(
             Radius.circular(borderRadius!),
           ),
         ),
       ),
-      onPressed: onTap,
+      onPressed: enable ? onTap : null,
       child: loading == true
           ? SizedBox(
         height: 20.h,
