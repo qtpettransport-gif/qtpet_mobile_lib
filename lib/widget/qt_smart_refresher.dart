@@ -15,14 +15,16 @@ class QTSmartRefresher extends StatelessWidget {
   }) : super(key: key);
   final Widget? child;
   final RefreshController refreshCtr;
-  final Future Function() onRefresh, onLoadMore;
+  final Future Function() onRefresh;
+  final Future Function()?  onLoadMore;
   final bool showNoData;
 
   @override
   Widget build(BuildContext context) {
     return SmartRefresher(
       controller: refreshCtr,
-      enablePullUp: true,
+      enablePullUp:  onLoadMore!=null,
+      // enablePullDown:,
       onRefresh: onRefresh,
       onLoading: onLoadMore,
       footer: CustomFooter(
