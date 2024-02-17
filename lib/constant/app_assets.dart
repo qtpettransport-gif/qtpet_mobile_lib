@@ -19,9 +19,7 @@ class BaseAssetImagesClass {
   final mainPage = '$_imgPath/background.png';
   final homeBackgroundPage = '$_imgPath/home_background.png';
   final logo = '$_imgPath/qtpet_logo.png';
-  final google = '$_imgPath/google.png';
-  final apple = '$_imgPath/apple.png';
-  final facebook = '$_imgPath/facebook.png';
+
   final icEyeClose = '$_imgPath/eye_open.png';
   final icEyeOpen = '$_imgPath/eye_closed.png';
   final email = '$_imgPath/mail.png';
@@ -32,16 +30,18 @@ class BaseAssetImagesClass {
   final home = '$_imgPath/home.png';
   final pdfPaceHolder = '$_imgPath/pdf-preview.png';
   final booking = '$_imgPath/booking.png';
-  final settingBooking = '$_imgPath/setting_booking.png';
+
   final message = '$_imgPath/message.png';
-  final payment = '$_imgPath/payment.png';
+
   final setting = '$_imgPath/setting.png';
+
   // final notification = '$_imgPath/notification.svg';
   final profile = '$_imgPath/profile.png';
   final profilePlaceholder = '$_imgPath/profile_placeholder.jpeg';
   final upDownCircle = '$_imgPath/up_down_circle.png';
   final calender = '$_imgPath/calender.png';
   final slider = '$_imgPath/slider.png';
+  final slider2 = '$_imgPath/slider2.png';
   final dog = '$_imgPath/dog.png';
   final cat = '$_imgPath/pussy.png';
   final puppy = '$_imgPath/puppy.png';
@@ -51,7 +51,6 @@ class BaseAssetImagesClass {
   final delivery = '$_imgPath/delivery.png';
   final aboutUs = '$_imgPath/about_us.png';
   final breeder = '$_imgPath/breeder.png';
-  final settingBreeder = '$_imgPath/breeder.svg';
   final location = '$_imgPath/location.png';
   final holiday = '$_imgPath/holiday.png';
   final crossLogo = '$_imgPath/cross_logo.png';
