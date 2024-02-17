@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="13.776" viewBox="0 0 22 13.776">
+  <g id="Group_1104" data-name="Group 1104" transform="translate(-366 -380.112)" opacity="0.5">
+    <g id="Page-1" transform="translate(365.5 380.7)">
+      <g id="visible" transform="translate(0.5 0.3)">
+        <path id="Shape" d="M11.5.3C6.132.3.935,5.422.727,5.649a.776.776,0,0,0,0,1.1c.227.227,5.405,5.349,10.773,5.349S22.065,6.972,22.273,6.745a.776.776,0,0,0,0-1.1C22.065,5.422,16.887.3,11.5.3Zm0,10.225c-3.761,0-7.636-3.062-9.091-4.347C3.864,4.893,7.739,1.831,11.5,1.831s7.636,3.062,9.091,4.347C19.136,7.463,15.261,10.525,11.5,10.525Z" transform="translate(-0.5 -0.3)" fill="#414040"/>
+        <path id="Shape-2" data-name="Shape" d="M44,20.016A3.416,3.416,0,1,0,47.416,16.6,3.423,3.423,0,0,0,44,20.016Zm4.917,0a1.523,1.523,0,1,1-1.523-1.523A1.552,1.552,0,0,1,48.917,20.016Z" transform="translate(-36.399 -14.134)" fill="#414040"/>
+      </g>
+    </g>
+    <line id="Line_1" data-name="Line 1" x1="16" y2="13" transform="translate(369.5 380.5)" fill="none" stroke="#414040" stroke-width="1"/>
+  </g>
+</svg>
