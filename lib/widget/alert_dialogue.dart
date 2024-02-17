@@ -5,14 +5,20 @@ import 'package:qtpet_mobile_lib/constant/font_style.dart';
 
 class AlertDialogueWidget extends StatefulWidget {
   final String? title, subTitle, cancel, ok;
+  final Color? titleColor;
+
   final VoidCallback onOk;
   final VoidCallback? onCancelPressed;
   final bool loading;
+  final bool? isCross;
   final Widget? content;
   final double? titleBottomSpace;
+
   const AlertDialogueWidget({
     Key? key,
     this.title,
+    this.titleColor,
+    this.isCross,
     this.subTitle,
     this.titleBottomSpace,
     this.cancel,
@@ -62,7 +68,8 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
               margin: const EdgeInsets.all(
                 10,
               ),
-              padding: EdgeInsets.only(left: 20.w, top: 15, right: 20.w, bottom: 5.h),
+              padding: EdgeInsets.only(
+                  left: 20.w, top: 15, right: 20.w, bottom: 5.h),
               decoration: BoxDecoration(
                 shape: BoxShape.rectangle,
                 color: BaseColor.white,
@@ -78,11 +85,11 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                     textAlign: TextAlign.start,
                     style: AppFontStyle.poppinsMedium.copyWith(
                       fontSize: 18,
-                      color: BaseColor.black,
+                      color: widget.titleColor ?? BaseColor.black,
                     ),
                   ),
                   SizedBox(
-                    height: widget.titleBottomSpace??10.h,
+                    height: widget.titleBottomSpace ?? 10.h,
                   ),
                   Text(
                     widget.subTitle ?? '',
@@ -111,7 +118,8 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                         },
                         child: Text(
                           widget.cancel ?? '------',
-                          style: AppFontStyle.poppinsSemiBold.copyWith(fontSize: 15, color: BaseColor.blueMain),
+                          style: AppFontStyle.poppinsSemiBold.copyWith(
+                              fontSize: 15, color: BaseColor.blueMain),
                         ),
                       ),
                       TextButton(
@@ -121,17 +129,18 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                         child: Center(
                           child: widget.loading
                               ? SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 1.5.w,
-                                    color: BaseColor.red,
-                                  ),
-                                )
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 1.5.w,
+                              color: BaseColor.red,
+                            ),
+                          )
                               : Text(
-                                  widget.ok ?? '---',
-                                  style: AppFontStyle.poppinsSemiBold.copyWith(fontSize: 15, color: BaseColor.blueMain),
-                                ),
+                            widget.ok ?? '---',
+                            style: AppFontStyle.poppinsSemiBold.copyWith(
+                                fontSize: 15, color: BaseColor.blueMain),
+                          ),
                         ),
                       ),
                     ],
@@ -140,19 +149,20 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
               ),
             ),
           ),
-          Positioned(
-            right: 0,
-            top: 0,
-            child: GestureDetector(
-              onTap: () {
-                Navigator.of(context).pop();
-              },
-              child: Image.asset(
-                'packages/qtpet_mobile_lib/assets/img/cross_logo.png',
-                height: 45.h,
+          if (widget.isCross == true)
+            Positioned(
+              right: 0,
+              top: 0,
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.of(context).pop();
+                },
+                child: Image.asset(
+                  'packages/qtpet_mobile_lib/assets/img/cross_logo.png',
+                  height: 45.h,
+                ),
               ),
             ),
-          ),
         ],
       ),
     );
