@@ -19,4 +19,6 @@ export 'widget/qt_smart_refresher.dart';
 export 'widget/alert_dialogue.dart';
 export 'widget/setting_tile.dart';
 export 'widget/change_mobile_number_widget.dart';
+export 'widget/change_password_widget.dart';
 
+// export 'model/api_resquest/change_pass_req.dart';

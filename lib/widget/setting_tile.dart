@@ -15,7 +15,7 @@ class SettingTile extends StatelessWidget {
 
   final String? text, icon;
   final VoidCallback? press;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
