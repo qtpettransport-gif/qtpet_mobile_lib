@@ -13,7 +13,6 @@ class AppLoader extends StatelessWidget {
         radius:radius?? 20,
         color: color ?? BaseColor.blueMain,
       ),
-      // child: CircularProgressIndicator(),
     );
   }
 }
