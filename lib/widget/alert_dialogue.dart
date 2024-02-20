@@ -84,7 +84,7 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                     widget.title ?? '',
                     textAlign: TextAlign.start,
                     style: AppFontStyle.poppinsMedium.copyWith(
-                      fontSize: 18,
+                      fontSize: 16,
                       color: widget.titleColor ?? BaseColor.black,
                     ),
                   ),
