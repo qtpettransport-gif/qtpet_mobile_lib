@@ -7,15 +7,22 @@ import 'package:qtpet_mobile_lib/qtpet_mobile_lib.dart';
 import 'package:qtpet_mobile_lib/services/localization/base_language_key.dart';
 
 
-class ChangeMobileWidget extends StatelessWidget {
-  ChangeMobileWidget({Key? key, required this.onSubmit, this.btnLoading,this.onHeaderBack}) : super(key: key);
+class ChangeMobileWidget extends StatefulWidget {
+  const ChangeMobileWidget({Key? key, required this.onSubmit, this.btnLoading,this.onHeaderBack}) : super(key: key);
   final void Function(String mobileNum) onSubmit;
   final bool? btnLoading;
+final VoidCallback? onHeaderBack;
+
+  @override
+  State<ChangeMobileWidget> createState() => _ChangeMobileWidgetState();
+}
+
+class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
   final FocusNode mobileFocus = FocusNode();
 
   // final String
   final TextEditingController mobileController = TextEditingController();
-final VoidCallback? onHeaderBack;
+
   @override
   Widget build(BuildContext context) {
     return backgroundWidget(
@@ -34,8 +41,8 @@ final VoidCallback? onHeaderBack;
 
   Widget submitButton() {
     return commonButton(
-      loading: btnLoading,
-      onTap: () => onSubmit(mobileController.text),
+      loading: widget.btnLoading,
+      onTap: () => widget.onSubmit(mobileController.text),
       // padding: const EdgeInsets.all(8.0),
       buttonText: BaseLanguageKey.submit.tr1,
       textColor: BaseColor.blueMain,
@@ -80,7 +87,7 @@ final VoidCallback? onHeaderBack;
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         InkWell(
-          onTap:onHeaderBack?? () {
+          onTap:widget.onHeaderBack?? () {
             Navigator.pop(context);
           },
           child: Icon(
