@@ -106,7 +106,7 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                     height: 10.h,
                   ),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       TextButton(
                         onPressed: () {
