@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:qtpet_mobile_lib/qtpet_mobile_lib.dart';
+import 'package:qtpet_mobile_lib/widget/app_loader.dart';
 
 class SettingTile extends StatelessWidget {
   const SettingTile({
@@ -46,7 +47,7 @@ class SettingTile extends StatelessWidget {
               Icon(
                 Icons.arrow_forward_ios,
                 size: 18.sp,
-                color:BaseColor.black,
+                color: BaseColor.black,
               ),
             ],
           ),
@@ -65,13 +66,14 @@ class NotificationTile extends StatelessWidget {
     required this.color,
     required this.value,
     required this.onChange,
+    required this.isLoading,
   }) : super(key: key);
-
   final String? text, icon;
   final VoidCallback? press;
   final Function(bool)? onChange;
   final Color color;
   final bool value;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +101,13 @@ class NotificationTile extends StatelessWidget {
                   ),
                 ),
               ),
+              if (isLoading)
+                SizedBox(
+                  child: AppLoader(
+                    color: BaseColor.blueMain,
+                    radius: 15.0,
+                  ),
+                ),
               Transform.scale(
                 scale: 0.8,
                 child: CupertinoSwitch(

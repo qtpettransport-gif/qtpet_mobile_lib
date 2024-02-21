@@ -55,12 +55,14 @@ Widget roundedCachedNetwork({
             radius: imageRadius ?? 10,
           ),
         ),
-        errorWidget: (context, url, error) => Text(
-          userName ?? '',
-          textAlign: TextAlign.center,
-          style: AppFontStyle.poppinsSemiBold.copyWith(
-            color: BaseColor.blueMain,
-            fontSize: userNameSize ?? 20.0,
+        errorWidget: (context, url, error) => Center(
+          child: Text(
+            userName ?? '',
+            textAlign: TextAlign.center,
+            style: AppFontStyle.poppinsSemiBold.copyWith(
+              color: BaseColor.blueMain,
+              fontSize: userNameSize ?? 20.0,
+            ),
           ),
         ),
       ),

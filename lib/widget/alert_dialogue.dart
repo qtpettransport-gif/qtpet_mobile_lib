@@ -118,8 +118,8 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                         },
                         child: Text(
                           widget.cancel ?? '------',
-                          style: AppFontStyle.poppinsSemiBold.copyWith(
-                              fontSize: 15, color: BaseColor.blueMain),
+                          style: AppFontStyle.poppinsMedium.copyWith(
+                              fontSize: 14, color: BaseColor.blueMain),
                         ),
                       ),
                       TextButton(
@@ -129,18 +129,18 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                         child: Center(
                           child: widget.loading
                               ? SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 1.5.w,
-                              color: BaseColor.red,
-                            ),
-                          )
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 1.5.w,
+                                    color: BaseColor.red,
+                                  ),
+                                )
                               : Text(
-                            widget.ok ?? '---',
-                            style: AppFontStyle.poppinsSemiBold.copyWith(
-                                fontSize: 15, color: BaseColor.blueMain),
-                          ),
+                                  widget.ok ?? '---',
+                                  style: AppFontStyle.poppinsMedium.copyWith(
+                                      fontSize: 14, color: BaseColor.blueMain),
+                                ),
                         ),
                       ),
                     ],
