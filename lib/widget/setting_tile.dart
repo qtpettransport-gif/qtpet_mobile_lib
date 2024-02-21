@@ -108,6 +108,9 @@ class NotificationTile extends StatelessWidget {
                     radius: 15.0,
                   ),
                 ),
+              10.toSpace(
+                vertical: false,
+              ),
               Transform.scale(
                 scale: 0.8,
                 child: CupertinoSwitch(
