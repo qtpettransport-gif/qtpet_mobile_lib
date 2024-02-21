@@ -12,9 +12,8 @@ Widget commonCachedNetwork(String image, {Color? loaderColor}) {
         child: SizedBox(
       height: 15.0,
       width: 15.0,
-      child: CircularProgressIndicator(
+      child: AppLoader(
         color: loaderColor ?? BaseColor.white,
-        strokeWidth: 1,
       ),
     )),
     errorWidget: (context, url, error) => const Icon(

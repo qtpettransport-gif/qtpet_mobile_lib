@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:qtpet_mobile_lib/constant/color.dart';
 import 'package:qtpet_mobile_lib/constant/font_style.dart';
+import 'package:qtpet_mobile_lib/widget/app_loader.dart';
 
 class AlertDialogueWidget extends StatefulWidget {
   final String? title, subTitle, cancel, ok;
@@ -131,8 +132,7 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                               ? SizedBox(
                                   height: 20,
                                   width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 1.5.w,
+                                  child: AppLoader(
                                     color: BaseColor.red,
                                   ),
                                 )
