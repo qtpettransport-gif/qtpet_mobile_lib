@@ -189,7 +189,7 @@ class _CustomTextFieldState<T> extends State<CustomDropDown<T>> {
                             padding: EdgeInsets.only(left: 4.w, top: 5.h),
                             child: Text(value.toString(),
                                 textAlign: TextAlign.left,
-                                maxLines: 2,
+                                maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppFontStyle.poppinsMedium.copyWith(
                                   color: widget.inputFieldTextColor ??

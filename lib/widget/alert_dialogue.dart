@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:qtpet_mobile_lib/constant/color.dart';
 import 'package:qtpet_mobile_lib/constant/font_style.dart';
+import 'package:qtpet_mobile_lib/widget/app_loader.dart';
 
 class AlertDialogueWidget extends StatefulWidget {
   final String? title, subTitle, cancel, ok;
@@ -84,7 +85,7 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                     widget.title ?? '',
                     textAlign: TextAlign.start,
                     style: AppFontStyle.poppinsMedium.copyWith(
-                      fontSize: 18,
+                      fontSize: 16,
                       color: widget.titleColor ?? BaseColor.black,
                     ),
                   ),
@@ -106,7 +107,7 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                     height: 10.h,
                   ),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       TextButton(
                         onPressed: () {
@@ -117,9 +118,9 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                           }
                         },
                         child: Text(
-                          widget.cancel ?? '------',
-                          style: AppFontStyle.poppinsSemiBold.copyWith(
-                              fontSize: 15, color: BaseColor.blueMain),
+                          widget.cancel ?? 'CANCEL',
+                          style: AppFontStyle.poppinsMedium.copyWith(
+                              fontSize: 14, color: BaseColor.blueMain),
                         ),
                       ),
                       TextButton(
@@ -129,18 +130,17 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                         child: Center(
                           child: widget.loading
                               ? SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 1.5.w,
-                              color: BaseColor.red,
-                            ),
-                          )
+                                  height: 20,
+                                  width: 20,
+                                  child: AppLoader(
+                                    color: BaseColor.red,
+                                  ),
+                                )
                               : Text(
-                            widget.ok ?? '---',
-                            style: AppFontStyle.poppinsSemiBold.copyWith(
-                                fontSize: 15, color: BaseColor.blueMain),
-                          ),
+                                  widget.ok ?? 'OK',
+                                  style: AppFontStyle.poppinsMedium.copyWith(
+                                      fontSize: 14, color: BaseColor.blueMain),
+                                ),
                         ),
                       ),
                     ],
