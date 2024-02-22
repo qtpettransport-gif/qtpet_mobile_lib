@@ -125,26 +125,22 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                       ),
                       TextButton(
                         onPressed: () {
-                          if (widget.onOk != null) {
-                            widget.onOk!();
-                          } else {
-                            Navigator.of(context).pop();
-                          }
+                          widget.onOk();
                         },
                         child: Center(
                           child: widget.loading
                               ? SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: AppLoader(
-                              color: BaseColor.red,
-                            ),
-                          )
+                                  height: 20,
+                                  width: 20,
+                                  child: AppLoader(
+                                    color: BaseColor.red,
+                                  ),
+                                )
                               : Text(
-                            widget.ok ?? 'OK',
-                            style: AppFontStyle.poppinsMedium.copyWith(
-                                fontSize: 14, color: BaseColor.blueMain),
-                          ),
+                                  widget.ok ?? 'OK',
+                                  style: AppFontStyle.poppinsMedium.copyWith(
+                                      fontSize: 14, color: BaseColor.blueMain),
+                                ),
                         ),
                       ),
                     ],
