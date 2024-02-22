@@ -40,7 +40,7 @@ dependencies:
   cached_network_image: ^3.3.1
   flutter_svg: ^2.0.9
   pull_to_refresh: ^2.0.0
-
+  country_picker:
 dev_dependencies:
   flutter_test:
     sdk: flutter
