@@ -6,7 +6,7 @@ import 'package:qtpet_mobile_lib/widget/app_loader.dart';
 
 class AlertDialogueWidget extends StatefulWidget {
   final String? title, subTitle, cancel, ok;
-  final Color? titleColor;
+  final Color? titleColor,loaderColor;
 
   final VoidCallback onOk;
   final VoidCallback? onCancelPressed;
@@ -14,12 +14,15 @@ class AlertDialogueWidget extends StatefulWidget {
   final bool? isCross;
   final Widget? content;
   final double? titleBottomSpace;
+  final double? loaderRadius;
 
   const AlertDialogueWidget({
     Key? key,
     this.title,
+    this.loaderColor,
     this.titleColor,
     this.isCross,
+    this.loaderRadius,
     this.subTitle,
     this.titleBottomSpace,
     this.cancel,
@@ -133,7 +136,8 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                                   height: 20,
                                   width: 20,
                                   child: AppLoader(
-                                    color: BaseColor.red,
+                                    radius: widget.loaderRadius,
+                                    color: widget.loaderColor?? BaseColor.red,
                                   ),
                                 )
                               : Text(
