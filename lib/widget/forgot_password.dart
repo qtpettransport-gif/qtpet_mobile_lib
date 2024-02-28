@@ -24,6 +24,7 @@ Widget forgotPasswordWidget({
   required String buttonText,
 }) {
   return Scaffold(
+    backgroundColor: Colors.transparent,
     appBar: PreferredSize(
       preferredSize: const Size.fromHeight(kToolbarHeight),
       child: headingWidget(
