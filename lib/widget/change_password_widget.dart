@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:qtpet_mobile_lib/constant/app_assets.dart';
@@ -7,8 +6,10 @@ import 'package:qtpet_mobile_lib/qtpet_mobile_lib.dart';
 import 'package:qtpet_mobile_lib/services/localization/base_language_key.dart';
 
 class ChangePasswordWidget extends StatefulWidget {
-  const ChangePasswordWidget({Key? key, this.btnLoading, required this.onSubmit,this.clearText}) : super(key: key);
-  final bool? btnLoading,clearText;
+  const ChangePasswordWidget(
+      {Key? key, this.btnLoading, required this.onSubmit, this.clearText})
+      : super(key: key);
+  final bool? btnLoading, clearText;
   final void Function(String newPass, String confrimPass) onSubmit;
 
   @override
@@ -26,13 +27,17 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
 
   @override
   Widget build(BuildContext context) {
-    if(widget.clearText==true){
+    if (widget.clearText == true) {
       passwordController.clear();
       newpasswordController.clear();
     }
     return backgroundWidget(
       children: Scaffold(
         backgroundColor: BaseColor.transparent,
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(kToolbarHeight),
+          child: headingWidget(),
+        ),
         body: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -45,7 +50,6 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      headingWidget(),
                       50.toSpace(),
                       infoWidget(),
                       50.toSpace(),
@@ -169,7 +173,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
     return commonButton(
       loading: widget.btnLoading,
       onTap: () {
-        widget.onSubmit(passwordController.text,newpasswordController.text);
+        widget.onSubmit(passwordController.text, newpasswordController.text);
       },
       // padding: const EdgeInsets.all(8.0),
       buttonText: BaseLanguageKey.submit.tr1,
