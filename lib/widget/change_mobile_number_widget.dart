@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:qtpet_mobile_lib/constant/app_assets.dart';
@@ -6,12 +5,13 @@ import 'package:qtpet_mobile_lib/helper/scroll_behavior.dart';
 import 'package:qtpet_mobile_lib/qtpet_mobile_lib.dart';
 import 'package:qtpet_mobile_lib/services/localization/base_language_key.dart';
 
-
 class ChangeMobileWidget extends StatefulWidget {
-  const ChangeMobileWidget({Key? key, required this.onSubmit, this.btnLoading,this.onHeaderBack}) : super(key: key);
+  const ChangeMobileWidget(
+      {Key? key, required this.onSubmit, this.btnLoading, this.onHeaderBack})
+      : super(key: key);
   final void Function(String mobileNum) onSubmit;
   final bool? btnLoading;
-final VoidCallback? onHeaderBack;
+  final VoidCallback? onHeaderBack;
 
   @override
   State<ChangeMobileWidget> createState() => _ChangeMobileWidgetState();
@@ -26,14 +26,19 @@ class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
   @override
   Widget build(BuildContext context) {
     return backgroundWidget(
-      children: Scaffold(
-        backgroundColor: BaseColor.transparent,
-        body: centerWidget(context),
+      children: SafeArea(
+        child: Scaffold(
+          backgroundColor: BaseColor.transparent,
+          appBar: PreferredSize(
+            preferredSize: const Size.fromHeight(kToolbarHeight),
+            child: headingWidget(context),
+          ),
+          body: centerWidget(context),
+        ),
       ),
       padding: EdgeInsets.only(
         left: 15.h,
         right: 15.h,
-        top: 20.0,
       ),
       image: BaseAssetImages.mainPage,
     );
@@ -87,9 +92,10 @@ class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         InkWell(
-          onTap:widget.onHeaderBack?? () {
-            Navigator.pop(context);
-          },
+          onTap: widget.onHeaderBack ??
+              () {
+                Navigator.pop(context);
+              },
           child: Icon(
             Icons.arrow_back_ios,
             color: BaseColor.white,
@@ -118,7 +124,6 @@ class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  headingWidget(context),
                   50.toSpace(),
                   infoWidget(),
                   50.toSpace(),
@@ -134,5 +139,3 @@ class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
     );
   }
 }
-
-

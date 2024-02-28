@@ -19,73 +19,76 @@ Widget forgotPasswordWidget({
   required String hintTexts,
   void Function(String)? onFieldSubmitted,
   FocusNode? emailFocus,
-
   required bool buttonLoading,
   dynamic Function()? onButtonClick,
   required String buttonText,
 }) {
-  return Column(
-    mainAxisAlignment: MainAxisAlignment.start,
-    crossAxisAlignment: CrossAxisAlignment.center,
-    children: [
-      headingWidget(
+  return Scaffold(
+    appBar: PreferredSize(
+      preferredSize: const Size.fromHeight(kToolbarHeight),
+      child: headingWidget(
         onBackClick,
         logo,
         forgotPasswordText,
         forgotPasswordStyle,
       ),
-      Expanded(
-        child: ScrollConfiguration(
-          behavior: customScrollBehavior,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: 80.h,
-                ),
-                Align(
-                  alignment: Alignment.center,
-                  child: Hero(
-                    tag: 1,
-                    child: Image.asset(
-                      logo,
-                      height: 120.h,
+    ),
+    body: Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          child: ScrollConfiguration(
+            behavior: customScrollBehavior,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    height: 80.h,
+                  ),
+                  Align(
+                    alignment: Alignment.center,
+                    child: Hero(
+                      tag: 1,
+                      child: Image.asset(
+                        logo,
+                        height: 120.h,
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(
-                  height: 40.h,
-                ),
-                infoWidget(informationText, infoStyle),
-                SizedBox(
-                  height: 50.h,
-                ),
-                inputFieldWidget(
-                  emailController,
-                  hintTexts,
-                  onFieldSubmitted,
-                  emailFocus,
-                ),
-                SizedBox(
-                  height: 50.h,
-                ),
-                submitButton(
-
-                  buttonLoading,
-                  onButtonClick,
-                  buttonText,
-                ),
-                SizedBox(
-                  height: 20.h,
-                ),
-              ],
+                  SizedBox(
+                    height: 40.h,
+                  ),
+                  infoWidget(informationText, infoStyle),
+                  SizedBox(
+                    height: 50.h,
+                  ),
+                  inputFieldWidget(
+                    emailController,
+                    hintTexts,
+                    onFieldSubmitted,
+                    emailFocus,
+                  ),
+                  SizedBox(
+                    height: 50.h,
+                  ),
+                  submitButton(
+                    buttonLoading,
+                    onButtonClick,
+                    buttonText,
+                  ),
+                  SizedBox(
+                    height: 20.h,
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      )
-    ],
+        )
+      ],
+    ),
   );
 }
 
@@ -144,13 +147,11 @@ Widget inputFieldWidget(
 }
 
 Widget submitButton(
-
   bool buttonLoading,
   dynamic Function()? onButtonClick,
   String buttonText,
 ) {
   return commonButton(
-
     loading: buttonLoading,
     onTap: onButtonClick,
     // padding: const EdgeInsets.all(8.0),
