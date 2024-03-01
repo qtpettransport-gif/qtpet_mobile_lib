@@ -41,6 +41,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
               child: ScrollConfiguration(
                 behavior: CustomScrollBehavior(),
                 child: SingleChildScrollView(
+                  padding: EdgeInsets.zero,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -65,7 +66,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
       padding: EdgeInsets.only(
         left: 15.h,
         right: 15.h,
-        top: 20.0,
+        // top: 20.0,
       ),
       image: BaseAssetImages.mainPage,
     );
