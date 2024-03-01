@@ -72,25 +72,27 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
   }
 
   Widget headingWidget() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        GestureDetector(
-          onTap: () {
-            Navigator.pop(context);
-          },
-          child: Icon(
-            Icons.arrow_back_ios,
-            color: BaseColor.white,
-            size: 24.h,
+    return SafeArea(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          GestureDetector(
+            onTap: () {
+              Navigator.pop(context);
+            },
+            child: Icon(
+              Icons.arrow_back_ios,
+              color: BaseColor.white,
+              size: 24.h,
+            ),
           ),
-        ),
-        10.toSpace(),
-        Text(
-          BaseLanguageKey.changePassword.tr1,
-          style: AppFontStyle.poppinsBold.copyWith(fontSize: 18.0),
-        ),
-      ],
+          10.toSpace(),
+          Text(
+            BaseLanguageKey.changePassword.tr1,
+            style: AppFontStyle.poppinsBold.copyWith(fontSize: 18.0),
+          ),
+        ],
+      ),
     );
   }
 

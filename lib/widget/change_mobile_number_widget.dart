@@ -37,7 +37,7 @@ class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
       padding: EdgeInsets.only(
         left: 15.h,
         right: 15.h,
-        top: 20.0,
+        // top: 20.0,
       ),
       image: BaseAssetImages.mainPage,
     );
@@ -110,26 +110,28 @@ class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
   }
 
   Widget headingWidget(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        InkWell(
-          onTap: widget.onHeaderBack ??
-              () {
-                Navigator.pop(context);
-              },
-          child: Icon(
-            Icons.arrow_back_ios,
-            color: BaseColor.white,
-            size: 24.h,
+    return SafeArea(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          InkWell(
+            onTap: widget.onHeaderBack ??
+                () {
+                  Navigator.pop(context);
+                },
+            child: Icon(
+              Icons.arrow_back_ios,
+              color: BaseColor.white,
+              size: 24.h,
+            ),
           ),
-        ),
-        10.toSpace(),
-        Text(
-          BaseLanguageKey.changeMobileNumber.tr1,
-          style: AppFontStyle.poppinsBold.copyWith(fontSize: 18.0),
-        ),
-      ],
+          10.toSpace(),
+          Text(
+            BaseLanguageKey.changeMobileNumber.tr1,
+            style: AppFontStyle.poppinsBold.copyWith(fontSize: 18.0),
+          ),
+        ],
+      ),
     );
   }
 
