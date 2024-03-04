@@ -39,6 +39,16 @@ Widget roundedCachedNetwork({
     fit: BoxFit.cover,
     alignment: Alignment.center,
   );
+  final textWidget = Center(
+    child: Text(
+      userName ?? '',
+      textAlign: TextAlign.center,
+      style: AppFontStyle.poppinsSemiBold.copyWith(
+        color: BaseColor.blueMain,
+        fontSize: userNameSize ?? 20.0,
+      ),
+    ),
+  );
   return Container(
     height: containerHeightWidth ?? 100,
     width: containerHeightWidth ?? 100,
@@ -49,8 +59,10 @@ Widget roundedCachedNetwork({
     ),
     child: ClipRRect(
       borderRadius: BorderRadius.circular(100),
-      child: url.isEmpty
-          ? placeHolderIMGWidget
+      child: (url.isEmpty)
+          ? (placeHolderPath?.isNotEmpty ?? false)
+              ? placeHolderIMGWidget
+              : textWidget
           : CachedNetworkImage(
               alignment: Alignment.center,
               fadeInCurve: Curves.bounceInOut,
@@ -69,16 +81,7 @@ Widget roundedCachedNetwork({
                 if (placeHolderPath != null) {
                   return placeHolderIMGWidget;
                 }
-                return Center(
-                  child: Text(
-                    userName ?? '',
-                    textAlign: TextAlign.center,
-                    style: AppFontStyle.poppinsSemiBold.copyWith(
-                      color: BaseColor.blueMain,
-                      fontSize: userNameSize ?? 20.0,
-                    ),
-                  ),
-                );
+                return textWidget;
               },
             ),
     ),
