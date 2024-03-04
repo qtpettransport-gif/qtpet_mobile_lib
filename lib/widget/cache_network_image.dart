@@ -31,13 +31,16 @@ Widget roundedCachedNetwork({
   String? placeHolderPath,
   double? userNameSize,
   double? containerHeightWidth,
+  double? placeHolderHeightWidth,
 }) {
-  final placeHolderIMGWidget = Image.asset(
-    placeHolderPath ?? '',
-    width: containerHeightWidth ?? 100,
-    height: containerHeightWidth ?? 100,
-    fit: BoxFit.cover,
-    alignment: Alignment.center,
+  final placeHolderIMGWidget = Center(
+    child: Image.asset(
+      placeHolderPath ?? '',
+       width: placeHolderHeightWidth,
+       height: placeHolderHeightWidth,
+      fit: BoxFit.cover,
+      alignment: Alignment.center,
+    ),
   );
   final textWidget = Center(
     child: Text(
