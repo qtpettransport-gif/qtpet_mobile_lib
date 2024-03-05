@@ -246,6 +246,7 @@ Widget signInButton(
   return commonButton(
     loading: signInLoading,
     onTap: onSignIn,
+    backgroundColor: BaseColor.white,
     // padding: const EdgeInsets.all(8.0),
     buttonText: signInButtonText,
   );
