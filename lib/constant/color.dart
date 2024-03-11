@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 final BaseColor = BaseColorsClass();
 
 class BaseColorsClass {
+  final Color lightBlack = const Color(0xFF3B3B3B);
+  final Color orangeMain = const Color(0xFFFA761A);
   final Color pink = Colors.pink;
   final Color orange = Colors.orange;
   final Color grey = Colors.grey;
