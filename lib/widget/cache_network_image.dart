@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:qtpet_mobile_lib/widget/app_loader.dart';
 import '../constant/color.dart';
 import '../constant/font_style.dart';
+export 'package:cached_network_image/cached_network_image.dart';
 
 Widget commonCachedNetwork(String image, {Color? loaderColor}) {
   return CachedNetworkImage(

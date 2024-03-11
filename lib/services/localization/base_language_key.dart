@@ -2,6 +2,8 @@
 final BaseLanguageKey = BaseLanguageKeyClass();
 
 class BaseLanguageKeyClass {
+  final enterEmail = "enter_email";
+  final forgotPasswordContent = "forgot_password_content";
   final changeMobileNumber = "change_Mobile_Number";
   final changeMobileNumberInfo = "change_mobile_number_info";
   final mobile = "mobile";
@@ -11,6 +13,8 @@ class BaseLanguageKeyClass {
   final changePasswordContent = "change_password_content";
   final enterPassword = "enter_password";
   final enterNewPassword = "new_enter_password";
+
+  final forgotPassword = "forgot_password";
 
   static void initLocalization(String Function(String str) tr) {
     _trFunction = tr;

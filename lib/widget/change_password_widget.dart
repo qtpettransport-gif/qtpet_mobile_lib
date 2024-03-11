@@ -6,9 +6,7 @@ import 'package:qtpet_mobile_lib/qtpet_mobile_lib.dart';
 import 'package:qtpet_mobile_lib/services/localization/base_language_key.dart';
 
 class ChangePasswordWidget extends StatefulWidget {
-  const ChangePasswordWidget(
-      {Key? key, this.btnLoading, required this.onSubmit, this.clearText})
-      : super(key: key);
+  const ChangePasswordWidget({Key? key, this.btnLoading, required this.onSubmit, this.clearText}) : super(key: key);
   final bool? btnLoading, clearText;
   final void Function(String newPass, String confrimPass) onSubmit;
 
@@ -34,9 +32,9 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
     return backgroundWidget(
       children: Scaffold(
         backgroundColor: BaseColor.transparent,
-        appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(kToolbarHeight),
-          child: headingWidget(),
+        appBar: defaultAppBar(
+          BaseLanguageKey.changePassword.tr1,
+          color: BaseColor.white,
         ),
         body: Column(
           mainAxisAlignment: MainAxisAlignment.start,
