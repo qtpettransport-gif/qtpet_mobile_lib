@@ -80,7 +80,7 @@ class NotificationTile extends StatelessWidget {
     return GestureDetector(
       onTap: press,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 8),
         child: Container(
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
           child: Row(
