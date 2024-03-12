@@ -8,20 +8,29 @@ export 'package:cached_network_image/cached_network_image.dart';
 Widget commonCachedNetwork(String image, {Color? loaderColor}) {
   return CachedNetworkImage(
     fit: BoxFit.cover,
+    cacheKey: getAWSCacheKey(image),
     imageUrl: image,
-    placeholder: (context, url) => Center(
-      child: SizedBox(
-        height: 15.0,
-        width: 15.0,
-        child: AppLoader(
-          color: loaderColor ?? BaseColor.white,
+    placeholder: (context, url) =>
+        Center(
+          child: SizedBox(
+            height: 15.0,
+            width: 15.0,
+            child: AppLoader(
+              color: loaderColor ?? BaseColor.white,
+            ),
+          ),
         ),
-      ),
-    ),
-    errorWidget: (context, url, error) => const Icon(
+    errorWidget: (context, url, error) =>
+    const Icon(
       Icons.error,
     ),
   );
+}
+
+String? getAWSCacheKey(String url) {
+  return url.contains('s3.amazonaws.com') ? url
+      .split('?')
+      .firstOrNull : null;
 }
 
 Widget roundedCachedNetwork({
@@ -37,8 +46,8 @@ Widget roundedCachedNetwork({
   final placeHolderIMGWidget = Center(
     child: Image.asset(
       placeHolderPath ?? '',
-       width: placeHolderHeightWidth,
-       height: placeHolderHeightWidth,
+      width: placeHolderHeightWidth,
+      height: placeHolderHeightWidth,
       fit: BoxFit.cover,
       alignment: Alignment.center,
     ),
@@ -65,29 +74,31 @@ Widget roundedCachedNetwork({
       borderRadius: BorderRadius.circular(100),
       child: (url.isEmpty)
           ? (placeHolderPath?.isNotEmpty ?? false)
-              ? placeHolderIMGWidget
-              : textWidget
+          ? placeHolderIMGWidget
+          : textWidget
           : CachedNetworkImage(
-              alignment: Alignment.center,
-              fadeInCurve: Curves.bounceInOut,
-              fadeOutCurve: Curves.bounceInOut,
-              width: containerHeightWidth ?? 100,
-              height: containerHeightWidth ?? 100,
-              fit: BoxFit.cover,
-              imageUrl: url,
-              placeholder: (context, url) => Center(
-                child: AppLoader(
-                  color: loaderColor ?? BaseColor.blueMain,
-                  radius: imageRadius ?? 10,
-                ),
+        cacheKey: getAWSCacheKey(url),
+        alignment: Alignment.center,
+        fadeInCurve: Curves.bounceInOut,
+        fadeOutCurve: Curves.bounceInOut,
+        width: containerHeightWidth ?? 100,
+        height: containerHeightWidth ?? 100,
+        fit: BoxFit.cover,
+        imageUrl: url,
+        placeholder: (context, url) =>
+            Center(
+              child: AppLoader(
+                color: loaderColor ?? BaseColor.blueMain,
+                radius: imageRadius ?? 10,
               ),
-              errorWidget: (context, url, error) {
-                if (placeHolderPath != null) {
-                  return placeHolderIMGWidget;
-                }
-                return textWidget;
-              },
             ),
+        errorWidget: (context, url, error) {
+          if (placeHolderPath != null) {
+            return placeHolderIMGWidget;
+          }
+          return textWidget;
+        },
+      ),
     ),
   );
 }
