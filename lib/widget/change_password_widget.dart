@@ -35,41 +35,37 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
         appBar: defaultAppBar(
           BaseLanguageKey.changePassword.tr1,
           color: BaseColor.white,
+          bgColor: BaseColor.transparent,
         ),
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              child: ScrollConfiguration(
-                behavior: CustomScrollBehavior(),
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.zero,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      50.toSpace(),
-                      infoWidget(),
-                      50.toSpace(),
-                      password(),
-                      20.toSpace(),
-                      newPassword(),
-                      50.toSpace(),
-                      submitButton(),
-                    ],
-                  ),
-                ),
+        body: Padding(
+          padding: EdgeInsets.only(
+            left: 15.h,
+            right: 15.h,
+            // top: 20.0,
+          ),
+          child: ScrollConfiguration(
+            behavior: CustomScrollBehavior(),
+            child: SingleChildScrollView(
+              padding: EdgeInsets.zero,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  50.toSpace(),
+                  infoWidget(),
+                  50.toSpace(),
+                  password(),
+                  20.toSpace(),
+                  newPassword(),
+                  50.toSpace(),
+                  submitButton(),
+                ],
               ),
-            )
-          ],
+            ),
+          ),
         ),
       ),
-      padding: EdgeInsets.only(
-        left: 15.h,
-        right: 15.h,
-        // top: 20.0,
-      ),
+      padding: EdgeInsets.zero,
       image: BaseAssetImages.mainPage,
     );
   }

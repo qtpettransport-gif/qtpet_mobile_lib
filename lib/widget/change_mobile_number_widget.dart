@@ -31,14 +31,12 @@ class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
   Widget build(BuildContext context) {
     return backgroundWidget(
       children: Scaffold(
+        appBar: defaultAppBar(BaseLanguageKey.changeMobileNumber.tr1
+          , color: BaseColor.white, bgColor: BaseColor.transparent,),
         backgroundColor: BaseColor.transparent,
         body: centerWidget(context),
       ),
-      padding: EdgeInsets.only(
-        left: 15.h,
-        right: 15.h,
-        // top: 20.0,
-      ),
+      padding: EdgeInsets.zero,
       image: BaseAssetImages.mainPage,
     );
   }
@@ -65,9 +63,10 @@ class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
         ),
         10.toSpace(),
         Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             countryPicker(
+              // height: 50.h,
               context,
               onSelect: widget.onSelect,
               selectedCountry: widget.selectedCountry,
@@ -109,63 +108,37 @@ class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
     );
   }
 
-  Widget headingWidget(BuildContext context) {
-    return SafeArea(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          InkWell(
-            onTap: widget.onHeaderBack ??
-                () {
-                  Navigator.pop(context);
-                },
-            child: Icon(
-              Icons.arrow_back_ios,
-              color: BaseColor.white,
-              size: 24.h,
-            ),
-          ),
-          10.toSpace(),
-          Text(
-            BaseLanguageKey.changeMobileNumber.tr1,
-            style: AppFontStyle.poppinsBold.copyWith(fontSize: 18.0),
-          ),
-        ],
-      ),
-    );
-  }
 
   Widget centerWidget(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Expanded(
-          child: ScrollConfiguration(
-            behavior: CustomScrollBehavior(),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  headingWidget(context),
-                  50.toSpace(),
-                  infoWidget(),
-                  50.toSpace(),
-                  mobile(context),
-                  50.toSpace(),
-                  submitButton(),
-                ],
-              ),
-            ),
+    return Padding(
+      padding: EdgeInsets.only(
+        left: 15.h,
+        right: 15.h,
+        top: 50.0.h,
+      ),
+      child: ScrollConfiguration(
+        behavior: CustomScrollBehavior(),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // headingWidget(context),
+              // 50.toSpace(),
+              infoWidget(),
+              50.toSpace(),
+              mobile(context),
+              50.toSpace(),
+              submitButton(),
+            ],
           ),
-        )
-      ],
+        ),
+      ),
     );
   }
 }
 
-Widget countryPicker(BuildContext context, {Country? selectedCountry, Function(Country)? onSelect}) {
+Widget countryPicker(BuildContext context, {double? height,Country? selectedCountry, Function(Country)? onSelect}) {
   String? getFormattedCounter() {
     if (selectedCountry == null) return null;
     return '${selectedCountry.flagEmoji}  +${selectedCountry.phoneCode}';
@@ -180,14 +153,16 @@ Widget countryPicker(BuildContext context, {Country? selectedCountry, Function(C
     //   );
     // },
     child: Container(
-      height: 60.h,
+      height: height??60.h,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.all(
           Radius.circular(50.r),
         ),
         color: BaseColor.white,
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 10),
+      padding: EdgeInsets.symmetric(horizontal: 10.w,),
+      // margin: const EdgeInsets.symmetric(vertical: 5,),
       child: Row(
         children: [
           Text(getFormattedCounter() ?? '+1',
