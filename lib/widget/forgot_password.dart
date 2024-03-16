@@ -35,7 +35,7 @@ Widget forgotPasswordWidget({
       //     forgotPasswordStyle,
       //   ),
       // ),
-      appBar: defaultAppBar(BaseLanguageKey.forgotPassword.tr1, color: BaseColor.white),
+      appBar: defaultAppBar(BaseLanguageKey.forgotPassword.tr1, color: BaseColor.transparent),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
