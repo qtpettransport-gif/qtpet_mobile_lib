@@ -35,7 +35,7 @@ class MessageModel {
     recieverId: json["recieverId"] == null ? [] : List<GroupMember>.from(json["recieverId"]!.map((x) => GroupMember.fromJson(x))),
     data: json["data"],
     dataType: json["dataType"],
-    time: json["time"] == null ? null : DateTime.parse(json["time"]),
+    time: json["time"] == null ? null : DateTime.parse(json["time"])?.toLocal(),
   );
 
   Map<String, dynamic> toJson() => {
