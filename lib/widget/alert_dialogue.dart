@@ -133,8 +133,8 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                         child: Center(
                           child: widget.loading
                               ? SizedBox(
-                                  height: 20,
-                                  width: 20,
+                                  height: 10,
+                                  width: 10,
                                   child: AppLoader(
                                     radius: widget.loaderRadius,
                                     color: widget.loaderColor?? BaseColor.red,
