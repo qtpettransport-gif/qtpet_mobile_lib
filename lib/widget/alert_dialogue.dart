@@ -137,7 +137,8 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                                   width: 10,
                                   child: AppLoader(
                                     radius: widget.loaderRadius,
-                                    color: widget.loaderColor?? BaseColor.red,
+                                    color: widget.loaderColor ??
+                                        BaseColor.blueMain,
                                   ),
                                 )
                               : Text(
