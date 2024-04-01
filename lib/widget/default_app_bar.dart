@@ -2,65 +2,123 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:qtpet_mobile_lib/constant/color.dart';
 import 'package:qtpet_mobile_lib/constant/font_style.dart';
+import 'dart:async';
 
-Widget _availableCallWidget() {
-  return Container(
-    width: double.infinity,
-    padding: EdgeInsets.symmetric(
-      horizontal: 5.0,
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Icon(
-              Icons.call,
-              color: BaseColor.white,
-              size: 18.0,
-            ),
-            const SizedBox(
-              width: 3.0,
-            ),
-            Text(
-              'Tap to return to call',
-              textAlign: TextAlign.start,
-              style: AppFontStyle.poppinsMedium.copyWith(
-                fontSize: 15.0,
+class DefaultAppBarController extends ChangeNotifier {
+  static final instance = DefaultAppBarController._();
+
+  DefaultAppBarController._();
+
+  bool _activeCall = false;
+
+  bool get activeCall => _activeCall;
+  int _time = 0;
+  Timer? _timer;
+  VoidCallback? onTapActiveCall;
+
+  stopTimer() {
+    _timer?.cancel();
+    callTime = 0;
+  }
+
+  startTimer() {
+    _timer?.cancel();
+    callTime++;
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      callTime++;
+      print('Call time $_time');
+    });
+  }
+
+  int get callTime => _time;
+
+  set callTime(int time) {
+    _time = time;
+    notifyListeners();
+  }
+
+  set activeCall(bool val) {
+    _activeCall = val;
+    notifyListeners();
+  }
+}
+
+Widget availableCallWidget() {
+  return InkWell(
+    onTap: DefaultAppBarController.instance.onTapActiveCall,
+    child: Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: 5.0,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Icon(
+                Icons.call,
+                color: BaseColor.white,
+                size: 18.0,
               ),
-            ),
-
-          ],
-        ),
-        Text(
-          '0:00',
-          textAlign: TextAlign.start,
-          style: AppFontStyle.poppinsMedium.copyWith(
-            fontSize: 15.0,
+              const SizedBox(
+                width: 3.0,
+              ),
+              Text(
+                'Tap to return to call',
+                textAlign: TextAlign.start,
+                style: AppFontStyle.poppinsMedium.copyWith(
+                  fontSize: 15.0,
+                ),
+              ),
+            ],
           ),
-        )
-      ],
+          ListenableBuilder(
+              listenable: DefaultAppBarController.instance,
+              builder: (context, _) {
+                return Text(
+                  _getTime(DefaultAppBarController.instance._time),
+                  textAlign: TextAlign.start,
+                  style: AppFontStyle.poppinsMedium.copyWith(
+                    fontSize: 15.0,
+                  ),
+                );
+              })
+        ],
+      ),
     ),
   );
 }
 
-AppBar defaultAppBar(String title,
-    {bool showBack = true,
-      Color? color,
-      Color? bgColor,
-      Widget? titleWidget,
-      Function()? onBackPressed,
-      List<Widget>? actions}) {
-  final showActiveCall = true;
-  if (showActiveCall)
+String _getTime(int time) {
+  return '${_formatTime(time / 60)} : ${_formatTime(time.remainder(60))}';
+}
+
+String _formatTime(num t) {
+  return t.toInt().toString().padLeft(2, '0');
+}
+
+/// we will update value from material app
+AppBar defaultAppBar(
+  String title, {
+  bool showBack = true,
+  bool hideActiveCall = false,
+  Color? color,
+  Color? bgColor,
+  Widget? titleWidget,
+  Function()? onBackPressed,
+  List<Widget>? actions,
+}) {
+  final showActiveCall = DefaultAppBarController.instance._activeCall;
+  if (showActiveCall&&!hideActiveCall) {
     return AppBar(
       automaticallyImplyLeading: false,
-      title: _availableCallWidget(),
+      title: availableCallWidget(),
       backgroundColor: BaseColor.green,
       bottom: _defaultAppBar(
         title,
-        bgColor: bgColor == BaseColor.transparent ? Color(0xff4B89E0) : bgColor,
+        bgColor: bgColor == BaseColor.transparent ? const Color(0xff4B89E0) : bgColor,
         titleWidget: titleWidget,
         color: color,
         showBack: showBack,
@@ -68,7 +126,7 @@ AppBar defaultAppBar(String title,
         onBackPressed: onBackPressed,
       ),
     );
-  else {
+  } else {
     return _defaultAppBar(
       title,
       bgColor: bgColor,
@@ -83,12 +141,7 @@ AppBar defaultAppBar(String title,
 }
 
 AppBar _defaultAppBar(String title,
-    {bool showBack = true,
-      Color? color,
-      Color? bgColor,
-      Widget? titleWidget,
-      Function()? onBackPressed,
-      List<Widget>? actions}) {
+    {bool showBack = true, Color? color, Color? bgColor, Widget? titleWidget, Function()? onBackPressed, List<Widget>? actions}) {
   return AppBar(
     elevation: 0,
     scrolledUnderElevation: 0,
@@ -99,18 +152,18 @@ AppBar _defaultAppBar(String title,
     // ),
     leading: showBack
         ? CupertinoNavigationBarBackButton(
-      color: color ?? BaseColor.black,
-      onPressed: onBackPressed,
-    )
+            color: color ?? BaseColor.black,
+            onPressed: onBackPressed,
+          )
         : null,
     // leadingWidth: 40.w,
     centerTitle: false,
 
     actions: actions,
-    title: titleWidget ?? Text(
-      title,
-      style: AppFontStyle.poppinsMedium
-          .copyWith(fontSize: 22, color: color ?? BaseColor.black),
-    ),
+    title: titleWidget ??
+        Text(
+          title,
+          style: AppFontStyle.poppinsMedium.copyWith(fontSize: 22, color: color ?? BaseColor.black),
+        ),
   );
 }
