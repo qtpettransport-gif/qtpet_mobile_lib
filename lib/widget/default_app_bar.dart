@@ -118,29 +118,32 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.onBackPressed,
     this.actions,
   }) : super(key: key);
-bool get activeCall=> DefaultAppBarController.instance._activeCall;
+
+  bool get activeCall => DefaultAppBarController.instance._activeCall;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
         listenable: DefaultAppBarController.instance,
         builder: (context, _) {
-        return GestureDetector(
-          onTap: DefaultAppBarController.instance.onTapActiveCall,
-          child: (activeCall && !hideActiveCall)
-              ? AppBar(
-                  automaticallyImplyLeading: false,
-                  title: availableCallWidget(),
-                  backgroundColor: BaseColor.green,
-                  bottom: _defaultAppBar(
-                    title,
-                    bgColor: bgColor == BaseColor.transparent
-                        ? const Color(0xff4B89E0)
-                        : bgColor,
-                    titleWidget: titleWidget,
-                    color: color,
-                    showBack: showBack,
-                    actions: actions,
-                    onBackPressed: onBackPressed,
+          return (activeCall && !hideActiveCall)
+              ? GestureDetector(
+                  onTap: DefaultAppBarController.instance.onTapActiveCall,
+                  child: AppBar(
+                    automaticallyImplyLeading: false,
+                    title: availableCallWidget(),
+                    backgroundColor: BaseColor.green,
+                    bottom: _defaultAppBar(
+                      title,
+                      bgColor: bgColor == BaseColor.transparent
+                          ? const Color(0xff4B89E0)
+                          : bgColor,
+                      titleWidget: titleWidget,
+                      color: color,
+                      showBack: showBack,
+                      actions: actions,
+                      onBackPressed: onBackPressed,
+                    ),
                   ),
                 )
               : _defaultAppBar(
@@ -151,15 +154,14 @@ bool get activeCall=> DefaultAppBarController.instance._activeCall;
                   showBack: showBack,
                   actions: actions,
                   onBackPressed: onBackPressed,
-                ),
-        );
-      }
-    );
+                );
+        });
   }
 
   // TODO: implement preferredSize
   @override
-  Size get preferredSize => Size.fromHeight(kToolbarHeight*(activeCall?2:1));
+  Size get preferredSize =>
+      Size.fromHeight(kToolbarHeight * (activeCall ? 2 : 1));
 }
 
 // /// we will update value from material app
