@@ -106,6 +106,7 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? titleWidget;
   final Function()? onBackPressed;
   final List<Widget>? actions;
+ final Widget? flexibleSpace;
 
   const defaultAppBar(
     this.title, {
@@ -113,6 +114,7 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showBack = true,
     this.hideActiveCall = false,
     this.color,
+    this.flexibleSpace,
     this.bgColor,
     this.titleWidget,
     this.onBackPressed,
@@ -133,16 +135,25 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
                     automaticallyImplyLeading: false,
                     title: availableCallWidget(),
                     backgroundColor: BaseColor.green,
-                    bottom: _defaultAppBar(
-                      title,
-                      bgColor: bgColor == BaseColor.transparent
-                          ? const Color(0xff4B89E0)
-                          : bgColor,
-                      titleWidget: titleWidget,
-                      color: color,
-                      showBack: showBack,
-                      actions: actions,
-                      onBackPressed: onBackPressed,
+                    bottom: PreferredSize(
+                      preferredSize: const Size.fromHeight(kToolbarHeight),
+                      child: GestureDetector(
+                        onTap: () {
+
+                        },
+                        child: _defaultAppBar(
+                          title,
+                          bgColor: bgColor == BaseColor.transparent
+                              ? const Color(0xff4B89E0)
+                              : bgColor,
+                          titleWidget: titleWidget,
+                          flexibleSpace:flexibleSpace,
+                          color: color,
+                          showBack: showBack,
+                          actions: actions,
+                          onBackPressed: onBackPressed,
+                        ),
+                      ),
                     ),
                   ),
                 )
@@ -152,6 +163,7 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
                   titleWidget: titleWidget,
                   color: color,
                   showBack: showBack,
+                  flexibleSpace:flexibleSpace,
                   actions: actions,
                   onBackPressed: onBackPressed,
                 );
@@ -211,7 +223,7 @@ AppBar _defaultAppBar(String title,
     {bool showBack = true,
     Color? color,
     Color? bgColor,
-    Widget? titleWidget,
+    Widget? titleWidget,Widget? flexibleSpace,
     Function()? onBackPressed,
     List<Widget>? actions}) {
   return AppBar(
@@ -230,7 +242,7 @@ AppBar _defaultAppBar(String title,
         : null,
     // leadingWidth: 40.w,
     centerTitle: false,
-
+    flexibleSpace:flexibleSpace,
     actions: actions,
     title: titleWidget ??
         Text(
