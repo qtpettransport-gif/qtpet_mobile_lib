@@ -119,14 +119,14 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.actions,
   }) : super(key: key);
 
-  bool get activeCall => DefaultAppBarController.instance._activeCall;
+  bool get showActiveCall => DefaultAppBarController.instance._activeCall && !hideActiveCall;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
         listenable: DefaultAppBarController.instance,
         builder: (context, _) {
-          return (activeCall && !hideActiveCall)
+          return showActiveCall
               ? GestureDetector(
                   onTap: DefaultAppBarController.instance.onTapActiveCall,
                   child: AppBar(
@@ -161,7 +161,7 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
   // TODO: implement preferredSize
   @override
   Size get preferredSize =>
-      Size.fromHeight(kToolbarHeight * (activeCall ? 2 : 1));
+      Size.fromHeight(kToolbarHeight * (showActiveCall ? 2 : 1));
 }
 
 // /// we will update value from material app
