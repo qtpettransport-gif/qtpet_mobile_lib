@@ -11,19 +11,29 @@ class DefaultAppBarController extends ChangeNotifier {
 
   bool _activeCall = false;
 
+  String? get heplerText {
+    if (ringing) {
+      return 'Ringing...';
+    } else if (_timer?.isActive==false) {
+      return 'Reconnecting...';
+    }
+  }
+
   bool get activeCall => _activeCall;
+  bool get ringing => _time == 0;
   int _time = 0;
   Timer? _timer;
   VoidCallback? onTapActiveCall;
 
   stopTimer() {
     _timer?.cancel();
-    callTime = 0;
+    resetCallTime();
   }
-
+resetCallTime(){
+  callTime = 0;
+}
   startTimer() {
     _timer?.cancel();
-    callTime++;
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       callTime++;
       print('Call time $_time');
@@ -34,6 +44,7 @@ class DefaultAppBarController extends ChangeNotifier {
 
   set callTime(int time) {
     _time = time;
+    print('set timer----- $time');
     notifyListeners();
   }
 
@@ -64,7 +75,7 @@ Widget availableCallWidget() {
               width: 3.0,
             ),
             Text(
-              'Tap to return to call',
+              'Tap to return to call ',
               textAlign: TextAlign.start,
               style: AppFontStyle.poppinsMedium.copyWith(
                 fontSize: 15.0,
@@ -76,7 +87,7 @@ Widget availableCallWidget() {
             listenable: DefaultAppBarController.instance,
             builder: (context, _) {
               return Text(
-                _getTime(DefaultAppBarController.instance._time),
+                DefaultAppBarController.instance.heplerText??_getTime(DefaultAppBarController.instance._time),
                 textAlign: TextAlign.start,
                 style: AppFontStyle.poppinsMedium.copyWith(
                   fontSize: 15.0,
@@ -106,10 +117,9 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? titleWidget;
   final Function()? onBackPressed;
   final List<Widget>? actions;
- final Widget? flexibleSpace;
+  final Widget? flexibleSpace;
 
-  const defaultAppBar(
-    this.title, {
+  const defaultAppBar(this.title, {
     Key? key,
     this.showBack = true,
     this.hideActiveCall = false,
@@ -130,43 +140,43 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
         builder: (context, _) {
           return showActiveCall
               ? GestureDetector(
-                  onTap: DefaultAppBarController.instance.onTapActiveCall,
-                  child: AppBar(
-                    automaticallyImplyLeading: false,
-                    title: availableCallWidget(),
-                    backgroundColor: BaseColor.green,
-                    bottom: PreferredSize(
-                      preferredSize: const Size.fromHeight(kToolbarHeight),
-                      child: GestureDetector(
-                        onTap: () {
+            onTap: DefaultAppBarController.instance.onTapActiveCall,
+            child: AppBar(
+              automaticallyImplyLeading: false,
+              title: availableCallWidget(),
+              backgroundColor: BaseColor.green,
+              bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(kToolbarHeight),
+                child: GestureDetector(
+                  onTap: () {
 
-                        },
-                        child: _defaultAppBar(
-                          title,
-                          bgColor: bgColor == BaseColor.transparent
-                              ? const Color(0xff4B89E0)
-                              : bgColor,
-                          titleWidget: titleWidget,
-                          flexibleSpace:flexibleSpace,
-                          color: color,
-                          showBack: showBack,
-                          actions: actions,
-                          onBackPressed: onBackPressed,
-                        ),
-                      ),
-                    ),
+                  },
+                  child: _defaultAppBar(
+                    title,
+                    bgColor: bgColor == BaseColor.transparent
+                        ? const Color(0xff4B89E0)
+                        : bgColor,
+                    titleWidget: titleWidget,
+                    flexibleSpace: flexibleSpace,
+                    color: color,
+                    showBack: showBack,
+                    actions: actions,
+                    onBackPressed: onBackPressed,
                   ),
-                )
+                ),
+              ),
+            ),
+          )
               : _defaultAppBar(
-                  title,
-                  bgColor: bgColor,
-                  titleWidget: titleWidget,
-                  color: color,
-                  showBack: showBack,
-                  flexibleSpace:flexibleSpace,
-                  actions: actions,
-                  onBackPressed: onBackPressed,
-                );
+            title,
+            bgColor: bgColor,
+            titleWidget: titleWidget,
+            color: color,
+            showBack: showBack,
+            flexibleSpace: flexibleSpace,
+            actions: actions,
+            onBackPressed: onBackPressed,
+          );
         });
   }
 
@@ -221,11 +231,11 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
 
 AppBar _defaultAppBar(String title,
     {bool showBack = true,
-    Color? color,
-    Color? bgColor,
-    Widget? titleWidget,Widget? flexibleSpace,
-    Function()? onBackPressed,
-    List<Widget>? actions}) {
+      Color? color,
+      Color? bgColor,
+      Widget? titleWidget, Widget? flexibleSpace,
+      Function()? onBackPressed,
+      List<Widget>? actions}) {
   return AppBar(
     elevation: 0,
     scrolledUnderElevation: 0,
@@ -236,13 +246,13 @@ AppBar _defaultAppBar(String title,
     // ),
     leading: showBack
         ? CupertinoNavigationBarBackButton(
-            color: color ?? BaseColor.black,
-            onPressed: onBackPressed,
-          )
+      color: color ?? BaseColor.black,
+      onPressed: onBackPressed,
+    )
         : null,
     // leadingWidth: 40.w,
     centerTitle: false,
-    flexibleSpace:flexibleSpace,
+    flexibleSpace: flexibleSpace,
     actions: actions,
     title: titleWidget ??
         Text(
