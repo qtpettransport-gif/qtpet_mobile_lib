@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:qtpet_mobile_lib/constant/base_constants.dart';
-import 'package:qtpet_mobile_lib/constant/font_style.dart';
-import 'package:qtpet_mobile_lib/extensions/space_extension.dart';
 import 'package:qtpet_mobile_lib/model/message_model.dart';
 import 'package:qtpet_mobile_lib/qtpet_mobile_lib.dart';
 import 'package:qtpet_mobile_lib/widget/cache_network_image.dart';
 
-Widget imageGroup(List<GroupMember?> members, {double? size, double? userNameSize}) {
+Widget imageGroup(List<GroupMember?> members,
+    {double? size, double? userNameSize}) {
   return Wrap(
     spacing: -((size ?? 0) * .3),
     // runSpacing: -10,
@@ -58,7 +57,8 @@ Widget chatSendTime(DateTime? time) {
   );
 }
 
-Widget textMsgContainer(String? text, {bool sendByMe = false, required BoxConstraints constraints}) {
+Widget textMsgContainer(String? text,
+    {bool sendByMe = false, required BoxConstraints constraints}) {
   return Container(
     padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
     constraints: constraints,
@@ -77,10 +77,17 @@ Widget textMsgContainer(String? text, {bool sendByMe = false, required BoxConstr
 }
 
 class ChatContainer extends StatelessWidget {
-  const ChatContainer({Key? key, required this.message, required this.sendByMe, required this.textBuilder, required this.imageBuilder}) : super(key: key);
+  const ChatContainer(
+      {Key? key,
+      required this.message,
+      required this.sendByMe,
+      required this.textBuilder,
+      required this.imageBuilder})
+      : super(key: key);
   final MessageModel message;
   final bool sendByMe;
-  final Widget Function(MessageModel message, bool sendByMe) textBuilder, imageBuilder;
+  final Widget Function(MessageModel message, bool sendByMe) textBuilder,
+      imageBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -88,9 +95,12 @@ class ChatContainer extends StatelessWidget {
     return Container(
       alignment: sendByMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Column(
-        crossAxisAlignment: sendByMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        crossAxisAlignment:
+            sendByMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
         children: [
-          message.isText ? textBuilder(message, sendByMe) : imageBuilder(message, sendByMe),
+          message.isText
+              ? textBuilder(message, sendByMe)
+              : imageBuilder(message, sendByMe),
           10.toSpace(),
           // if (sendByMe)
           //   time(DateTime.now())
@@ -99,7 +109,9 @@ class ChatContainer extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (!sendByMe) ...[
-                sender(name: message.senderId?.name, url: message.senderId?.profileImage),
+                sender(
+                    name: message.senderId?.name,
+                    url: message.senderId?.profileImage),
                 13.toSpace(vertical: false),
                 Icon(
                   Icons.circle,
