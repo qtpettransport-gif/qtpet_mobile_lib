@@ -64,7 +64,7 @@ class MessageModel {
 
 class GroupMember {
   String? name;
-  int? userRole;
+  String? userRole;
   String? userId;
   String? image;
   int? isSeen;
