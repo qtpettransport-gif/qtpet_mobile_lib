@@ -6,7 +6,7 @@ import 'package:qtpet_mobile_lib/widget/app_loader.dart';
 
 class AlertDialogueWidget extends StatefulWidget {
   final String? title, subTitle, cancel, ok;
-  final Color? titleColor,loaderColor;
+  final Color? titleColor, loaderColor;
 
   final VoidCallback onOk;
   final VoidCallback? onCancelPressed;
@@ -99,8 +99,8 @@ class _AlertDialogueWidgetState extends State<AlertDialogueWidget> {
                     widget.subTitle ?? '',
                     textAlign: TextAlign.start,
                     style: AppFontStyle.poppinsRegular.copyWith(
-                      fontSize: 16,
-                      color: BaseColor.hintColor,
+                      fontSize: 15,
+                      color: BaseColor.indicatorColor,
                     ),
                   ),
                   Container(
