@@ -103,7 +103,7 @@ class SenderId {
   String? userId;
   String? name;
   String? profileImage;
-  int? userRole;
+  String? userRole;
 
   SenderId({
     this.userId,
