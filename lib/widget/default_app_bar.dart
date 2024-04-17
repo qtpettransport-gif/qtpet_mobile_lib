@@ -14,12 +14,13 @@ class DefaultAppBarController extends ChangeNotifier {
   String? get heplerText {
     if (ringing) {
       return 'Ringing...';
-    } else if (_timer?.isActive==false) {
+    } else if (_timer?.isActive == false) {
       return 'Reconnecting...';
     }
   }
 
   bool get activeCall => _activeCall;
+
   bool get ringing => _time == 0;
   int _time = 0;
   Timer? _timer;
@@ -29,9 +30,11 @@ class DefaultAppBarController extends ChangeNotifier {
     _timer?.cancel();
     resetCallTime();
   }
-resetCallTime(){
-  callTime = 0;
-}
+
+  resetCallTime() {
+    callTime = 0;
+  }
+
   startTimer() {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
@@ -87,7 +90,7 @@ Widget availableCallWidget() {
             listenable: DefaultAppBarController.instance,
             builder: (context, _) {
               return Text(
-                DefaultAppBarController.instance.heplerText??_getTime(DefaultAppBarController.instance._time),
+                DefaultAppBarController.instance.heplerText ?? _getTime(DefaultAppBarController.instance._time),
                 textAlign: TextAlign.start,
                 style: AppFontStyle.poppinsMedium.copyWith(
                   fontSize: 15.0,
@@ -115,7 +118,7 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Color? color;
   final Color? bgColor;
   final Widget? titleWidget;
-  final Function()? onBackPressed;
+  final Function()? onBackPressed, onTitleClick;
   final List<Widget>? actions;
   final Widget? flexibleSpace;
 
@@ -125,6 +128,7 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.hideActiveCall = false,
     this.color,
     this.flexibleSpace,
+    this.onTitleClick,
     this.bgColor,
     this.titleWidget,
     this.onBackPressed,
@@ -169,6 +173,7 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
           )
               : _defaultAppBar(
             title,
+            onTitleClick: onTitleClick,
             bgColor: bgColor,
             titleWidget: titleWidget,
             color: color,
@@ -235,6 +240,7 @@ AppBar _defaultAppBar(String title,
       Color? bgColor,
       Widget? titleWidget, Widget? flexibleSpace,
       Function()? onBackPressed,
+      Function()? onTitleClick,
       List<Widget>? actions}) {
   return AppBar(
     elevation: 0,
@@ -255,10 +261,13 @@ AppBar _defaultAppBar(String title,
     flexibleSpace: flexibleSpace,
     actions: actions,
     title: titleWidget ??
-        Text(
-          title,
-          style: AppFontStyle.poppinsMedium
-              .copyWith(fontSize: 22, color: color ?? BaseColor.black),
+        GestureDetector(
+          onTap: onTitleClick,
+          child: Text(
+            title,
+            style: AppFontStyle.poppinsMedium
+                .copyWith(fontSize: 22, color: color ?? BaseColor.black),
+          ),
         ),
   );
 }

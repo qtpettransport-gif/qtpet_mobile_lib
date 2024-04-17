@@ -11,6 +11,7 @@ class QTSmartRefresher extends StatelessWidget {
     this.child,
     required this.onLoadMore,
     this.showNoData = true,
+    this.enable = true,
     this.scrollController,
     this.reverse = false,
     required this.onRefresh,
@@ -19,7 +20,7 @@ class QTSmartRefresher extends StatelessWidget {
   final RefreshController refreshCtr;
   final Future Function()? onRefresh;
   final Future Function()? onLoadMore;
-  final bool showNoData, reverse;
+  final bool showNoData, reverse,enable;
   final ScrollController? scrollController;
 
   @override
@@ -28,8 +29,8 @@ class QTSmartRefresher extends StatelessWidget {
       scrollController: scrollController,
       reverse: reverse,
       controller: refreshCtr,
-      enablePullUp: onLoadMore != null,
-      enablePullDown: onRefresh != null,
+      enablePullUp: onLoadMore != null&&enable,
+      enablePullDown: onRefresh != null&&enable,
       onRefresh: onRefresh,
       onLoading: onLoadMore,
       footer: CustomFooter(

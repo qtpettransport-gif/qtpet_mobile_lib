@@ -68,6 +68,8 @@ class GroupMember {
   String? userId;
   String? image;
   int? isSeen;
+  String? email;
+  bool? IsGroupmember;
 
   GroupMember({
     this.name,
@@ -75,6 +77,8 @@ class GroupMember {
     this.userId,
     this.image,
     this.isSeen,
+    this.email,
+    this.IsGroupmember = false,
   });
 
   factory GroupMember.fromRawJson(String str) =>
@@ -88,6 +92,8 @@ class GroupMember {
         userId: json["userId"],
         image: json["image"],
         isSeen: json["isSeen"],
+    email: json["email"],
+    IsGroupmember: json["IsGroupmember"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -96,6 +102,8 @@ class GroupMember {
         "userId": userId,
         "image": image,
         "isSeen": isSeen,
+    "email": email,
+    "IsGroupmember": IsGroupmember
       };
 }
 
