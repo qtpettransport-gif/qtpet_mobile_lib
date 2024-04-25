@@ -129,7 +129,7 @@ class SenderId {
         userId: json["userId"],
         name: json["name"],
         profileImage: json["profileImage"],
-        userRole: json["userRole"],
+        userRole: json["userRole"]?.toString(),
       );
 
   Map<String, dynamic> toJson() => {
