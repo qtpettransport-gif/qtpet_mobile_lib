@@ -53,7 +53,7 @@ class FullImageView extends StatelessWidget {
   ImageProvider getProvider() {
     if (path!.contains('http')) {
       // return NetworkImage(path!);
-      return CachedNetworkImageProvider(path!);
+      return CachedNetworkImageProvider(path!,cacheKey: getAWSCacheKey(path!));
     } else if (path!.contains('data')) {
       ///for android
       return FileImage(File(path!));

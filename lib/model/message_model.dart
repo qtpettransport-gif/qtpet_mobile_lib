@@ -88,7 +88,7 @@ class GroupMember {
 
   factory GroupMember.fromJson(Map<String, dynamic> json) => GroupMember(
         name: json["name"],
-        userRole: json["userRole"],
+        userRole: json["userRole"]?.toString(),
         userId: json["userId"],
         image: json["image"],
         isSeen: json["isSeen"],
