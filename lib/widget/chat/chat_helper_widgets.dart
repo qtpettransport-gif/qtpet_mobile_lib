@@ -29,8 +29,9 @@ Widget sender({String? url, String? name}) {
     children: [
       roundedCachedNetwork(
         url: url ?? '',
-        userName: name,
+        userName: getNameForImg(name??''),
         containerHeightWidth: 17.w,
+        userNameSize: 10
       ),
       10.toSpace(vertical: false),
       Text(
@@ -152,7 +153,7 @@ class ChatContainer extends StatelessWidget {
                   },
                   child: imageGroup(
                     // message.recieverId ?? [],
-                    (message.recieverId?.length ?? 0) <= 3 ? message.recieverId ?? [] : (message.recieverId?.sublist(0, 3)??[])..add(GroupMember(name: '+ ${(message.recieverId?.length ?? 0) - 3}')),
+                    (message.recieverId?.length ?? 0) <= 3 ? message.recieverId ?? [] : [...?message.recieverId?.sublist(0, 3),GroupMember(name: '+ ${(message.recieverId?.length ?? 0) - 3}')],
                     userNameSize: 10,
                     // [GroupMember(name: '+ ${(message.recieverId?.length ?? 0) - 3}')
                     // Constants.profilePlaceHolder,
