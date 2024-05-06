@@ -153,7 +153,7 @@ class ChatContainer extends StatelessWidget {
                   },
                   child: imageGroup(
                     // message.recieverId ?? [],
-                    (message.recieverId?.length ?? 0) <= 3 ? message.recieverId ?? [] : [...?message.recieverId?.sublist(0, 3),GroupMember(name: '+ ${(message.recieverId?.length ?? 0) - 3}')],
+                    (message.recieverId?.length ?? 0) <= 3 ? message.recieverId ?? [] : [...?message.recieverId?.sublist(0, 3),GroupMember(name: '+ ${((message.recieverId?.length ?? 0) - 3).toString().split('').join(' ')}')],
                     userNameSize: 10,
                     // [GroupMember(name: '+ ${(message.recieverId?.length ?? 0) - 3}')
                     // Constants.profilePlaceHolder,
