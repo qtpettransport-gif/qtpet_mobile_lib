@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 class MessageModel {
   String? id;
@@ -64,6 +65,8 @@ class MessageModel {
 
 class GroupMember {
   String? name;
+  Uint8List? rawImage;
+  String? number;
   String? userRole;
   String? userId;
   String? image;
@@ -73,8 +76,10 @@ class GroupMember {
 
   GroupMember({
     this.name,
+    this.number,
     this.userRole,
     this.userId,
+    this.rawImage,
     this.image,
     this.isSeen,
     this.email,
@@ -91,6 +96,7 @@ class GroupMember {
         userRole: json["userRole"]?.toString(),
         userId: json["userId"],
         image: json["image"],
+    number: json["number"],
         isSeen: json["isSeen"],
     email: json["email"],
     IsGroupmember: json["IsGroupmember"],
@@ -99,6 +105,7 @@ class GroupMember {
   Map<String, dynamic> toJson() => {
         "name": name,
         "userRole": userRole,
+        "number": number,
         "userId": userId,
         "image": image,
         "isSeen": isSeen,
