@@ -177,6 +177,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               overflow: TextOverflow.clip,
               fontSize: widget.inputFieldTextSize ?? 15.0,
             ),
+            buildCounter: (context, {required currentLength, required isFocused, required maxLength}) => SizedBox(),
             decoration: InputDecoration(
               filled: true,
               fillColor: widget.backgroundColor ?? BaseColor.white,
