@@ -36,6 +36,7 @@ String? getAWSCacheKey(String url) {
 Widget roundedCachedNetwork({
   required String url,
   Color? loaderColor,
+  Color? color,
   double? imageRadius,
   String? userName,
   String? placeHolderPath,
@@ -67,7 +68,7 @@ Widget roundedCachedNetwork({
     width: containerHeightWidth ?? 100,
     alignment: Alignment.center,
     decoration: BoxDecoration(
-      color: BaseColor.white,
+      color: color ?? BaseColor.white,
       shape: BoxShape.circle,
     ),
     child: ClipRRect(
