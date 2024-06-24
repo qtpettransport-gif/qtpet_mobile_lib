@@ -71,6 +71,7 @@ Widget textMsgContainer(String? text,
     child: Text(
       text ?? '',
       style: AppFontStyle.poppinsMedium.copyWith(
+
         fontSize: 14.5,
         color: sendByMe ? BaseColor.white : BaseColor.black,
       ),
@@ -79,17 +80,23 @@ Widget textMsgContainer(String? text,
 }
 
 class ChatContainer extends StatelessWidget {
-  const ChatContainer(
-      {Key? key, required this.message, required this.sendByMe, required this.textBuilder, required this.imageBuilder})
+  const ChatContainer({
+    Key? key,
+    required this.message,
+    required this.userRole,
+    required this.sendByMe,
+    required this.textBuilder,
+    required this.imageBuilder,
+  })
       : super(key: key);
   final MessageModel message;
+  final String userRole;
   final bool sendByMe;
   final Widget Function(MessageModel message, bool sendByMe) textBuilder,
       imageBuilder;
 
   @override
   Widget build(BuildContext context) {
-    // return   Widget chatContainer() {
     return Container(
       alignment: sendByMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Column(
@@ -100,15 +107,22 @@ class ChatContainer extends StatelessWidget {
           message.isText ? textBuilder(message, sendByMe) : imageBuilder(
               message, sendByMe),
           10.toSpace(),
-          // if (sendByMe)
-          //   time(DateTime.now())
-          // else
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (!sendByMe) ...[
-                sender(name: message.senderId?.name,
-                    url: message.senderId?.profileImage),
+                Row(children: [
+                  sender(name: message.senderId?.name,
+                      url: message.senderId?.profileImage),
+                  userRole != 'Admin' ? Row(
+                    children: [ 5.toSpace(vertical: false), Text(
+                      " - $userRole",
+                      style: AppFontStyle.poppinsRegular.copyWith(
+                        fontSize: 11,
+                        color: BaseColor.grey,
+                      ),)
+                    ],) : SizedBox(),
+                ],),
                 13.toSpace(vertical: false),
                 Icon(
                   Icons.circle,
@@ -118,7 +132,6 @@ class ChatContainer extends StatelessWidget {
                 9.toSpace(vertical: false),
               ],
               chatSendTime(message.time),
-              // chatSendTime(DateTime.now()),
               9.toSpace(vertical: false),
               if (message.sending)
                 Icon(
@@ -170,11 +183,6 @@ class ChatContainer extends StatelessWidget {
                             0) - 3).toString().split('').join(' ')}')
                       ],
                       userNameSize: 10,
-                      // [GroupMember(name: '+ ${(message.recieverId?.length ?? 0) - 3}')
-                      // Constants.profilePlaceHolder,
-                      // 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtQNMJubFbMH8iF66GXW-zPaAunH2L2TRgHsr5Qasoyg&s',
-                      // 'https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg?w=1200&h=992&fl=progressive&q=70&fm=jpg',
-                      // ],
                       size: 21,
                     ),
                   ),
@@ -183,6 +191,5 @@ class ChatContainer extends StatelessWidget {
         ],
       ),
     );
-    // };
   }
 }
