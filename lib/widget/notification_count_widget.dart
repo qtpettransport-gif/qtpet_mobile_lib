@@ -57,7 +57,9 @@ class NewOrderCountNotifier extends ChangeNotifier {
   int newOrderCounts = 0;
 
   updateNewOrderTotalCount(data) {
+    log('getOrderCounts data $data');
     newOrderCounts = int.tryParse(data.toString()) ?? 0;
+    log('getOrderCounts newOrderCounts $newOrderCounts');
     notifyListeners();
   }
 }
