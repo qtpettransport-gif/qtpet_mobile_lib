@@ -32,14 +32,14 @@ class SettingTile extends StatelessWidget {
                 icon ?? '',
                 // ignore: deprecated_member_use
                 color: color,
-                width: 22,
+                width: 20,
               ),
               20.toSpace(),
               Expanded(
                 child: Text(
                   text ?? '',
                   style: AppFontStyle.poppinsMedium.copyWith(
-                    fontSize: 18.0.sp,
+                    fontSize: 17.0.sp,
                     color: BaseColor.black,
                   ),
                 ),
@@ -89,14 +89,14 @@ class NotificationTile extends StatelessWidget {
                 icon ?? '',
                 // ignore: deprecated_member_use
                 color: color,
-                width: 22,
+                width: 20,
               ),
               20.toSpace(),
               Expanded(
                 child: Text(
                   text ?? '',
                   style: AppFontStyle.poppinsMedium.copyWith(
-                    fontSize: 18.0.sp,
+                    fontSize: 17.0.sp,
                     color: BaseColor.black,
                   ),
                 ),

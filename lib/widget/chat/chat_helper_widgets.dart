@@ -60,20 +60,23 @@ Widget chatSendTime(DateTime? time) {
 }
 
 Widget textMsgContainer(String? text,
-    {bool sendByMe = false, required BoxConstraints constraints}) {
+    {bool sendByMe = false, required bool isCenter, required BoxConstraints constraints,}) {
   return Container(
     padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
     constraints: constraints,
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(10.r),
-      color: sendByMe ? BaseColor.blueMain : BaseColor.white,
+      color: isCenter ? BaseColor.grey : sendByMe
+          ? BaseColor.blueMain
+          : BaseColor.white,
     ),
     child: Text(
       text ?? '',
       style: AppFontStyle.poppinsMedium.copyWith(
-
-        fontSize: 14.5,
-        color: sendByMe ? BaseColor.white : BaseColor.black,
+        fontSize: isCenter ? 12.0 : 14.5,
+        color: isCenter ? BaseColor.black.withOpacity(0.7) : sendByMe
+            ? BaseColor.white
+            : BaseColor.black,
       ),
     ),
   );
@@ -85,6 +88,7 @@ class ChatContainer extends StatelessWidget {
     required this.message,
     required this.userRole,
     required this.sendByMe,
+    required this.isCenter,
     required this.textBuilder,
     required this.imageBuilder,
   })
@@ -92,22 +96,23 @@ class ChatContainer extends StatelessWidget {
   final MessageModel message;
   final String userRole;
   final bool sendByMe;
+  final bool isCenter;
   final Widget Function(MessageModel message, bool sendByMe) textBuilder,
       imageBuilder;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      alignment: sendByMe ? Alignment.centerRight : Alignment.centerLeft,
+      alignment:  isCenter ? CrossAxisAlignment.center :sendByMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Column(
-        crossAxisAlignment: sendByMe
+        crossAxisAlignment: isCenter ? CrossAxisAlignment.center : sendByMe
             ? CrossAxisAlignment.end
             : CrossAxisAlignment.start,
         children: [
           message.isText ? textBuilder(message, sendByMe) : imageBuilder(
               message, sendByMe),
           10.toSpace(),
-          Row(
+          if (!isCenter) Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (!sendByMe) ...[
