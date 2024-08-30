@@ -13,14 +13,13 @@ Widget imageGroup(List<GroupMember?> members,
     // runSpacing: -10,
     children: members
         .map(
-          (e) =>
-          roundedCachedNetwork(
+          (e) => roundedCachedNetwork(
             url: e?.image ?? '',
             userNameSize: userNameSize,
             userName: getNameForImg(e?.name ?? ''),
             containerHeightWidth: size,
           ),
-    )
+        )
         .toList(),
   );
 }
@@ -33,8 +32,7 @@ Widget sender({String? url, String? name}) {
           url: url ?? '',
           userName: getNameForImg(name ?? ''),
           containerHeightWidth: 17.w,
-          userNameSize: 10
-      ),
+          userNameSize: 10),
       10.toSpace(vertical: false),
       Text(
         name ?? '',
@@ -59,24 +57,32 @@ Widget chatSendTime(DateTime? time) {
   );
 }
 
-Widget textMsgContainer(String? text,
-    {bool sendByMe = false, required bool isCenter, required BoxConstraints constraints,}) {
+Widget textMsgContainer(
+  String? text, {
+  bool sendByMe = false,
+  required bool isCenter,
+  required BoxConstraints constraints,
+}) {
   return Container(
     padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
     constraints: constraints,
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(10.r),
-      color: isCenter ? BaseColor.grey : sendByMe
-          ? BaseColor.blueMain
-          : BaseColor.white,
+      color: isCenter
+          ? BaseColor.grey
+          : sendByMe
+              ? BaseColor.blueMain
+              : BaseColor.white,
     ),
     child: Text(
       text ?? '',
       style: AppFontStyle.poppinsMedium.copyWith(
         fontSize: isCenter ? 12.0 : 14.5,
-        color: isCenter ? BaseColor.black.withOpacity(0.7) : sendByMe
-            ? BaseColor.white
-            : BaseColor.black,
+        color: isCenter
+            ? BaseColor.black.withOpacity(0.7)
+            : sendByMe
+                ? BaseColor.white
+                : BaseColor.black,
       ),
     ),
   );
@@ -91,8 +97,7 @@ class ChatContainer extends StatelessWidget {
     required this.isCenter,
     required this.textBuilder,
     required this.imageBuilder,
-  })
-      : super(key: key);
+  }) : super(key: key);
   final MessageModel message;
   final String userRole;
   final bool sendByMe;
@@ -103,96 +108,114 @@ class ChatContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      alignment:  isCenter ? CrossAxisAlignment.center :sendByMe ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: isCenter
+          ? Alignment.center
+          : sendByMe
+              ? Alignment.centerRight
+              : Alignment.centerLeft,
       child: Column(
-        crossAxisAlignment: isCenter ? CrossAxisAlignment.center : sendByMe
-            ? CrossAxisAlignment.end
-            : CrossAxisAlignment.start,
+        crossAxisAlignment: isCenter
+            ? CrossAxisAlignment.center
+            : sendByMe
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
         children: [
-          message.isText ? textBuilder(message, sendByMe) : imageBuilder(
-              message, sendByMe),
+          message.isText
+              ? textBuilder(message, sendByMe)
+              : imageBuilder(message, sendByMe),
           10.toSpace(),
-          if (!isCenter) Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (!sendByMe) ...[
-                Row(children: [
-                  sender(name: message.senderId?.name,
-                      url: message.senderId?.profileImage),
-                  userRole != 'Admin' ? Row(
-                    children: [ 5.toSpace(vertical: false), Text(
-                      " - $userRole",
-                      style: AppFontStyle.poppinsRegular.copyWith(
-                        fontSize: 11,
-                        color: BaseColor.grey,
-                      ),)
-                    ],) : SizedBox(),
-                ],),
-                13.toSpace(vertical: false),
-                Icon(
-                  Icons.circle,
-                  size: 5,
-                  color: BaseColor.lightBlack,
-                ),
+          if (!isCenter)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (!sendByMe) ...[
+                  Row(
+                    children: [
+                      sender(
+                          name: message.senderId?.name,
+                          url: message.senderId?.profileImage),
+                      userRole != 'Admin'
+                          ? Row(
+                              children: [
+                                5.toSpace(vertical: false),
+                                Text(
+                                  " - $userRole",
+                                  style: AppFontStyle.poppinsRegular.copyWith(
+                                    fontSize: 11,
+                                    color: BaseColor.grey,
+                                  ),
+                                )
+                              ],
+                            )
+                          : SizedBox(),
+                    ],
+                  ),
+                  13.toSpace(vertical: false),
+                  Icon(
+                    Icons.circle,
+                    size: 5,
+                    color: BaseColor.lightBlack,
+                  ),
+                  9.toSpace(vertical: false),
+                ],
+                chatSendTime(message.time),
                 9.toSpace(vertical: false),
-              ],
-              chatSendTime(message.time),
-              9.toSpace(vertical: false),
-              if (message.sending)
-                Icon(
-                  Icons.watch_later_outlined,
-                  size: 21,
-                  color: BaseColor.grey,
-                )
-              else
-                if (sendByMe)
+                if (message.sending)
+                  Icon(
+                    Icons.watch_later_outlined,
+                    size: 21,
+                    color: BaseColor.grey,
+                  )
+                else if (sendByMe)
                   PopupMenuButton(
                     position: PopupMenuPosition.under,
                     tooltip: 'Read by',
                     padding: EdgeInsets.zero,
                     itemBuilder: (_) {
                       return message.recieverId
-                          ?.map(
-                            (e) =>
-                            PopupMenuItem(
-                              enabled: false,
-                              child: Row(
-                                children: [
-                                  roundedCachedNetwork(
-                                    url: e.image ?? '',
-                                    userName: getNameForImg(e.name ?? ''),
-                                    userNameSize: 12,
-                                    containerHeightWidth: 28,
+                              ?.map(
+                                (e) => PopupMenuItem(
+                                  enabled: false,
+                                  child: Row(
+                                    children: [
+                                      roundedCachedNetwork(
+                                        url: e.image ?? '',
+                                        userName: getNameForImg(e.name ?? ''),
+                                        userNameSize: 12,
+                                        containerHeightWidth: 28,
+                                      ),
+                                      10.toSpace(vertical: false),
+                                      Text(
+                                        e.name ?? '',
+                                        style: AppFontStyle.poppinsRegular
+                                            .copyWith(
+                                          fontSize: 16,
+                                          color: BaseColor.black,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  10.toSpace(vertical: false),
-                                  Text(
-                                    e.name ?? '',
-                                    style: AppFontStyle.poppinsRegular.copyWith(
-                                      fontSize: 16,
-                                      color: BaseColor.black,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                      )
-                          .toList() ??
+                                ),
+                              )
+                              .toList() ??
                           [];
                     },
                     child: imageGroup(
                       // message.recieverId ?? [],
-                      (message.recieverId?.length ?? 0) <= 3 ? message
-                          .recieverId ?? [] : [
-                        ...?message.recieverId?.sublist(0, 3),
-                        GroupMember(name: '+ ${((message.recieverId?.length ??
-                            0) - 3).toString().split('').join(' ')}')
-                      ],
+                      (message.recieverId?.length ?? 0) <= 3
+                          ? message.recieverId ?? []
+                          : [
+                              ...?message.recieverId?.sublist(0, 3),
+                              GroupMember(
+                                  name:
+                                      '+ ${((message.recieverId?.length ?? 0) - 3).toString().split('').join(' ')}')
+                            ],
                       userNameSize: 10,
                       size: 21,
                     ),
                   ),
-            ],
-          ),
+              ],
+            ),
         ],
       ),
     );
