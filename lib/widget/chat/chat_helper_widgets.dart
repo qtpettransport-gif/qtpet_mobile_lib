@@ -13,13 +13,14 @@ Widget imageGroup(List<GroupMember?> members,
     // runSpacing: -10,
     children: members
         .map(
-          (e) => roundedCachedNetwork(
+          (e) =>
+          roundedCachedNetwork(
             url: e?.image ?? '',
             userNameSize: userNameSize,
             userName: getNameForImg(e?.name ?? ''),
             containerHeightWidth: size,
           ),
-        )
+    )
         .toList(),
   );
 }
@@ -57,8 +58,7 @@ Widget chatSendTime(DateTime? time) {
   );
 }
 
-Widget textMsgContainer(
-  String? text, {
+Widget textMsgContainer(String? text, {
   bool sendByMe = false,
   required bool isCenter,
   required BoxConstraints constraints,
@@ -71,8 +71,8 @@ Widget textMsgContainer(
       color: isCenter
           ? BaseColor.grey
           : sendByMe
-              ? BaseColor.blueMain
-              : BaseColor.white,
+          ? BaseColor.blueMain
+          : BaseColor.white,
     ),
     child: Text(
       text ?? '',
@@ -81,8 +81,8 @@ Widget textMsgContainer(
         color: isCenter
             ? BaseColor.black.withOpacity(0.7)
             : sendByMe
-                ? BaseColor.white
-                : BaseColor.black,
+            ? BaseColor.white
+            : BaseColor.black,
       ),
     ),
   );
@@ -111,16 +111,17 @@ class ChatContainer extends StatelessWidget {
       alignment: isCenter
           ? Alignment.center
           : sendByMe
-              ? Alignment.centerRight
-              : Alignment.centerLeft,
+          ? Alignment.centerRight
+          : Alignment.centerLeft,
       child: Column(
         crossAxisAlignment: isCenter
             ? CrossAxisAlignment.center
             : sendByMe
-                ? CrossAxisAlignment.end
-                : CrossAxisAlignment.start,
+            ? CrossAxisAlignment.end
+            : CrossAxisAlignment.start,
         children: [
-          message.isText
+         isCenter
+              ? textBuilder(message, sendByMe) : message.isText
               ? textBuilder(message, sendByMe)
               : imageBuilder(message, sendByMe),
           10.toSpace(),
@@ -136,17 +137,17 @@ class ChatContainer extends StatelessWidget {
                           url: message.senderId?.profileImage),
                       userRole != 'Admin'
                           ? Row(
-                              children: [
-                                5.toSpace(vertical: false),
-                                Text(
-                                  " - $userRole",
-                                  style: AppFontStyle.poppinsRegular.copyWith(
-                                    fontSize: 11,
-                                    color: BaseColor.grey,
-                                  ),
-                                )
-                              ],
-                            )
+                        children: [
+                          5.toSpace(vertical: false),
+                          Text(
+                            " - $userRole",
+                            style: AppFontStyle.poppinsRegular.copyWith(
+                              fontSize: 11,
+                              color: BaseColor.grey,
+                            ),
+                          )
+                        ],
+                      )
                           : SizedBox(),
                     ],
                   ),
@@ -166,54 +167,58 @@ class ChatContainer extends StatelessWidget {
                     size: 21,
                     color: BaseColor.grey,
                   )
-                else if (sendByMe)
-                  PopupMenuButton(
-                    position: PopupMenuPosition.under,
-                    tooltip: 'Read by',
-                    padding: EdgeInsets.zero,
-                    itemBuilder: (_) {
-                      return message.recieverId
-                              ?.map(
-                                (e) => PopupMenuItem(
-                                  enabled: false,
-                                  child: Row(
-                                    children: [
-                                      roundedCachedNetwork(
-                                        url: e.image ?? '',
-                                        userName: getNameForImg(e.name ?? ''),
-                                        userNameSize: 12,
-                                        containerHeightWidth: 28,
+                else
+                  if (sendByMe)
+                    PopupMenuButton(
+                      position: PopupMenuPosition.under,
+                      tooltip: 'Read by',
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (_) {
+                        return message.recieverId
+                            ?.map(
+                              (e) =>
+                              PopupMenuItem(
+                                enabled: false,
+                                child: Row(
+                                  children: [
+                                    roundedCachedNetwork(
+                                      url: e.image ?? '',
+                                      userName: getNameForImg(e.name ?? ''),
+                                      userNameSize: 12,
+                                      containerHeightWidth: 28,
+                                    ),
+                                    10.toSpace(vertical: false),
+                                    Text(
+                                      e.name ?? '',
+                                      style: AppFontStyle.poppinsRegular
+                                          .copyWith(
+                                        fontSize: 16,
+                                        color: BaseColor.black,
                                       ),
-                                      10.toSpace(vertical: false),
-                                      Text(
-                                        e.name ?? '',
-                                        style: AppFontStyle.poppinsRegular
-                                            .copyWith(
-                                          fontSize: 16,
-                                          color: BaseColor.black,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                    ),
+                                  ],
                                 ),
-                              )
-                              .toList() ??
-                          [];
-                    },
-                    child: imageGroup(
-                      // message.recieverId ?? [],
-                      (message.recieverId?.length ?? 0) <= 3
-                          ? message.recieverId ?? []
-                          : [
-                              ...?message.recieverId?.sublist(0, 3),
-                              GroupMember(
-                                  name:
-                                      '+ ${((message.recieverId?.length ?? 0) - 3).toString().split('').join(' ')}')
-                            ],
-                      userNameSize: 10,
-                      size: 21,
+                              ),
+                        )
+                            .toList() ??
+                            [];
+                      },
+                      child: imageGroup(
+                        // message.recieverId ?? [],
+                        (message.recieverId?.length ?? 0) <= 3
+                            ? message.recieverId ?? []
+                            : [
+                          ...?message.recieverId?.sublist(0, 3),
+                          GroupMember(
+                              name:
+                              '+ ${((message.recieverId?.length ?? 0) - 3)
+                                  .toString().split('')
+                                  .join(' ')}')
+                        ],
+                        userNameSize: 10,
+                        size: 21,
+                      ),
                     ),
-                  ),
               ],
             ),
         ],
