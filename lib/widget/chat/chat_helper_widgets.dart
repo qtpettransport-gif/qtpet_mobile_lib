@@ -69,17 +69,18 @@ Widget textMsgContainer(String? text, {
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(10.r),
       color: isCenter
-          ? BaseColor.grey
+          ? BaseColor.grey.withOpacity(0.4)
           : sendByMe
           ? BaseColor.blueMain
           : BaseColor.white,
     ),
     child: Text(
       text ?? '',
+      textAlign: isCenter ? TextAlign.start : null,
       style: AppFontStyle.poppinsMedium.copyWith(
         fontSize: isCenter ? 12.0 : 14.5,
         color: isCenter
-            ? BaseColor.black.withOpacity(0.7)
+            ? BaseColor.black.withOpacity(0.5)
             : sendByMe
             ? BaseColor.white
             : BaseColor.black,
@@ -120,7 +121,7 @@ class ChatContainer extends StatelessWidget {
             ? CrossAxisAlignment.end
             : CrossAxisAlignment.start,
         children: [
-         isCenter
+          isCenter
               ? textBuilder(message, sendByMe) : message.isText
               ? textBuilder(message, sendByMe)
               : imageBuilder(message, sendByMe),
