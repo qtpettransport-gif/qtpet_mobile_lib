@@ -179,6 +179,7 @@ Widget email(
     focusNode: emailFocus,
     onChanges: (value) {},
     validateFunction: (value) {},
+    textInputAction: TextInputAction.next,
   );
 }
 
