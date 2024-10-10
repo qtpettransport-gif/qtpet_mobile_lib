@@ -161,11 +161,12 @@ class ChatContainer extends StatelessWidget {
                 chatSendTime(message.time),
                 9.toSpace(vertical: false),
                 if (message.sending)
-                  Icon(
-                    Icons.watch_later_outlined,
-                    size: 21,
-                    color: BaseColor.grey,
-                  )
+                  Container()
+                // Icon(
+                //   Icons.watch_later_outlined,
+                //   size: 21,
+                //   color: BaseColor.grey,
+                // )
                 else
                   if (sendByMe)
                     PopupMenuButton(
