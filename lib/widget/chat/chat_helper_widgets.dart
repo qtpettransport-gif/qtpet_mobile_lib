@@ -10,7 +10,6 @@ Widget imageGroup(List<GroupMember?> members,
     {double? size, double? userNameSize}) {
   return Wrap(
     spacing: -((size ?? 0) * .3),
-    // runSpacing: -10,
     children: members
         .map(
           (e) =>
@@ -49,7 +48,6 @@ Widget sender({String? url, String? name}) {
 Widget chatSendTime(DateTime? time) {
   if (time == null) return const SizedBox();
   return Text(
-    // "08:45 AM"
     DateFormat('hh:mm a').format(time),
     style: AppFontStyle.poppinsMedium.copyWith(
       fontSize: 12,
@@ -205,7 +203,6 @@ class ChatContainer extends StatelessWidget {
                             [];
                       },
                       child: imageGroup(
-                        // message.recieverId ?? [],
                         (message.recieverId?.length ?? 0) <= 3
                             ? message.recieverId ?? []
                             : [
