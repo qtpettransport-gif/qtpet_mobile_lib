@@ -6,29 +6,45 @@ import 'package:qtpet_mobile_lib/qtpet_mobile_lib.dart';
 import 'package:qtpet_mobile_lib/services/localization/base_language_key.dart';
 
 class ChangePasswordWidget extends StatefulWidget {
-  const ChangePasswordWidget({Key? key, this.btnLoading, required this.onSubmit, this.clearText}) : super(key: key);
+  const ChangePasswordWidget({
+    Key? key,
+    this.btnLoading,
+    required this.onSubmit,
+    this.clearText,
+  }) : super(key: key);
+
   final bool? btnLoading, clearText;
-  final void Function(String newPass, String confrimPass) onSubmit;
+  final void Function(String newPass, String confirmPass) onSubmit;
 
   @override
   State<ChangePasswordWidget> createState() => _ChangePasswordWidgetState();
 }
 
 class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
-  FocusNode passwordFocus = FocusNode();
-  TextEditingController passwordController = TextEditingController();
-  FocusNode newpasswordFocus = FocusNode();
-  TextEditingController newpasswordController = TextEditingController();
+  final FocusNode passwordFocus = FocusNode();
+  final TextEditingController passwordController = TextEditingController();
+  final FocusNode newPasswordFocus = FocusNode();
+  final TextEditingController newPasswordController = TextEditingController();
 
   bool obscure = true;
   bool newObscure = true;
 
   @override
+  void dispose() {
+    passwordFocus.dispose();
+    newPasswordFocus.dispose();
+    passwordController.dispose();
+    newPasswordController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     if (widget.clearText == true) {
       passwordController.clear();
-      newpasswordController.clear();
+      newPasswordController.clear();
     }
+
     return backgroundWidget(
       children: Scaffold(
         backgroundColor: BaseColor.transparent,
@@ -38,11 +54,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
           bgColor: BaseColor.transparent,
         ),
         body: Padding(
-          padding: EdgeInsets.only(
-            left: 15.h,
-            right: 15.h,
-            // top: 20.0,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 15.h),
           child: ScrollConfiguration(
             behavior: CustomScrollBehavior(),
             child: SingleChildScrollView(
@@ -51,13 +63,13 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  50.toSpace(),
+                  SizedBox(height: 50),
                   infoWidget(),
-                  50.toSpace(),
+                  SizedBox(height: 50),
                   password(),
-                  20.toSpace(),
+                  SizedBox(height: 20),
                   newPassword(),
-                  50.toSpace(),
+                  SizedBox(height: 50),
                   submitButton(),
                 ],
               ),
@@ -67,31 +79,6 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
       ),
       padding: EdgeInsets.zero,
       image: BaseAssetImages.mainPage,
-    );
-  }
-
-  Widget headingWidget() {
-    return SafeArea(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          GestureDetector(
-            onTap: () {
-              Navigator.pop(context);
-            },
-            child: Icon(
-              Icons.arrow_back_ios,
-              color: BaseColor.white,
-              size: 24.h,
-            ),
-          ),
-          10.toSpace(),
-          Text(
-            BaseLanguageKey.changePassword.tr1,
-            style: AppFontStyle.poppinsBold.copyWith(fontSize: 18.0),
-          ),
-        ],
-      ),
     );
   }
 
@@ -125,13 +112,15 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
       keyBordType: TextInputType.visiblePassword,
       controller: passwordController,
       hintTexts: BaseLanguageKey.enterPassword.tr1,
-      onFieldSubmitted: (p0) {
-        passwordFocus.requestFocus();
+      onFieldSubmitted: (value) {
+        FocusScope.of(context).requestFocus(
+            newPasswordFocus); // Focus on new password
       },
       focusNode: passwordFocus,
       onChanges: (value) {},
       obscureText: obscure,
       validateFunction: (value) {},
+      textInputAction: TextInputAction.next,
     );
   }
 
@@ -154,15 +143,17 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
         ),
       ),
       keyBordType: TextInputType.visiblePassword,
-      controller: newpasswordController,
+      controller: newPasswordController,
       hintTexts: BaseLanguageKey.enterNewPassword.tr1,
-      onFieldSubmitted: (p0) {
-        newpasswordFocus.requestFocus();
+      onFieldSubmitted: (value) {
+        widget.onSubmit(passwordController.text.trim(),
+            newPasswordController.text.trim()); // Submit on last field
       },
-      focusNode: newpasswordFocus,
+      focusNode: newPasswordFocus,
       onChanges: (value) {},
       obscureText: newObscure,
       validateFunction: (value) {},
+      textInputAction: TextInputAction.done,
     );
   }
 
@@ -170,9 +161,8 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
     return commonButton(
       loading: widget.btnLoading,
       onTap: () {
-        widget.onSubmit(passwordController.text, newpasswordController.text);
+        widget.onSubmit(passwordController.text, newPasswordController.text);
       },
-      // padding: const EdgeInsets.all(8.0),
       buttonText: BaseLanguageKey.submit.tr1,
       textColor: BaseColor.blueMain,
       backgroundColor: BaseColor.white,

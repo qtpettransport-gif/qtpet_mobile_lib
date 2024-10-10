@@ -73,6 +73,7 @@ class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
             6.toSpace(),
             Expanded(
               child: CustomTextField(
+                maxLength: 10,
                 isRequired: true,
                 showTitle: false,
                 suffixIcon: IconButton(
@@ -137,13 +138,15 @@ class _ChangeMobileWidgetState extends State<ChangeMobileWidget> {
   }
 }
 
-Widget countryPicker(BuildContext context, {double? height,Country? selectedCountry, Function(Country)? onSelect}) {
+Widget countryPicker(BuildContext context,
+    {double? height, Country? selectedCountry, Function(Country)? onSelect}) {
   String? getFormattedCounter() {
     if (selectedCountry == null) return null;
     return '${selectedCountry.flagEmoji}  +${selectedCountry.phoneCode}';
   }
 
   return InkWell(
+
     /// commented as now it is fixed for US (United states)
     // onTap: () {
     //   showCountryPicker(
@@ -152,7 +155,7 @@ Widget countryPicker(BuildContext context, {double? height,Country? selectedCoun
     //   );
     // },
     child: Container(
-      height: height??60.h,
+      height: height ?? 60.h,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.all(
