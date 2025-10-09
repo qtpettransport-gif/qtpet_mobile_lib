@@ -12,14 +12,13 @@ Widget imageGroup(List<GroupMember?> members,
     spacing: -((size ?? 0) * .3),
     children: members
         .map(
-          (e) =>
-          roundedCachedNetwork(
+          (e) => roundedCachedNetwork(
             url: e?.image ?? '',
             userNameSize: userNameSize,
             userName: getNameForImg(e?.name ?? ''),
             containerHeightWidth: size,
           ),
-    )
+        )
         .toList(),
   );
 }
@@ -56,7 +55,8 @@ Widget chatSendTime(DateTime? time) {
   );
 }
 
-Widget textMsgContainer(String? text, {
+Widget textMsgContainer(
+  String? text, {
   bool sendByMe = false,
   required bool isCenter,
   required BoxConstraints constraints,
@@ -67,10 +67,10 @@ Widget textMsgContainer(String? text, {
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(10.r),
       color: isCenter
-          ? BaseColor.grey.withOpacity(0.4)
+          ? BaseColor.grey.withValues(alpha: 0.4)
           : sendByMe
-          ? BaseColor.blueMain
-          : BaseColor.white,
+              ? BaseColor.blueMain
+              : BaseColor.white,
     ),
     child: Text(
       text ?? '',
@@ -78,10 +78,10 @@ Widget textMsgContainer(String? text, {
       style: AppFontStyle.poppinsMedium.copyWith(
         fontSize: isCenter ? 12.0 : 14.5,
         color: isCenter
-            ? BaseColor.black.withOpacity(0.5)
+            ? BaseColor.black.withValues(alpha: 0.5)
             : sendByMe
-            ? BaseColor.white
-            : BaseColor.black,
+                ? BaseColor.white
+                : BaseColor.black,
       ),
     ),
   );
@@ -110,19 +110,20 @@ class ChatContainer extends StatelessWidget {
       alignment: isCenter
           ? Alignment.center
           : sendByMe
-          ? Alignment.centerRight
-          : Alignment.centerLeft,
+              ? Alignment.centerRight
+              : Alignment.centerLeft,
       child: Column(
         crossAxisAlignment: isCenter
             ? CrossAxisAlignment.center
             : sendByMe
-            ? CrossAxisAlignment.end
-            : CrossAxisAlignment.start,
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
         children: [
           isCenter
-              ? textBuilder(message, sendByMe) : message.isText
               ? textBuilder(message, sendByMe)
-              : imageBuilder(message, sendByMe),
+              : message.isText
+                  ? textBuilder(message, sendByMe)
+                  : imageBuilder(message, sendByMe),
           10.toSpace(),
           if (!isCenter)
             Row(
@@ -136,18 +137,18 @@ class ChatContainer extends StatelessWidget {
                           url: message.senderId?.profileImage),
                       userRole != 'Admin'
                           ? Row(
-                        children: [
-                          5.toSpace(vertical: false),
-                          Text(
-                            " - $userRole",
-                            style: AppFontStyle.poppinsRegular.copyWith(
-                              fontSize: 11,
-                              color: BaseColor.grey,
-                            ),
-                          )
-                        ],
-                      )
-                          : SizedBox(),
+                              children: [
+                                5.toSpace(vertical: false),
+                                Text(
+                                  " - $userRole",
+                                  style: AppFontStyle.poppinsRegular.copyWith(
+                                    fontSize: 11,
+                                    color: BaseColor.grey,
+                                  ),
+                                )
+                              ],
+                            )
+                          : const SizedBox(),
                     ],
                   ),
                   13.toSpace(vertical: false),
@@ -167,57 +168,53 @@ class ChatContainer extends StatelessWidget {
                 //   size: 21,
                 //   color: BaseColor.grey,
                 // )
-                else
-                  if (sendByMe)
-                    PopupMenuButton(
-                      position: PopupMenuPosition.under,
-                      tooltip: 'Read by',
-                      padding: EdgeInsets.zero,
-                      itemBuilder: (_) {
-                        return message.recieverId
-                            ?.map(
-                              (e) =>
-                              PopupMenuItem(
-                                enabled: false,
-                                child: Row(
-                                  children: [
-                                    roundedCachedNetwork(
-                                      url: e.image ?? '',
-                                      userName: getNameForImg(e.name ?? ''),
-                                      userNameSize: 12,
-                                      containerHeightWidth: 28,
-                                    ),
-                                    10.toSpace(vertical: false),
-                                    Text(
-                                      e.name ?? '',
-                                      style: AppFontStyle.poppinsRegular
-                                          .copyWith(
-                                        fontSize: 16,
-                                        color: BaseColor.black,
+                else if (sendByMe)
+                  PopupMenuButton(
+                    position: PopupMenuPosition.under,
+                    tooltip: 'Read by',
+                    padding: EdgeInsets.zero,
+                    itemBuilder: (_) {
+                      return message.recieverId
+                              ?.map(
+                                (e) => PopupMenuItem(
+                                  enabled: false,
+                                  child: Row(
+                                    children: [
+                                      roundedCachedNetwork(
+                                        url: e.image ?? '',
+                                        userName: getNameForImg(e.name ?? ''),
+                                        userNameSize: 12,
+                                        containerHeightWidth: 28,
                                       ),
-                                    ),
-                                  ],
+                                      10.toSpace(vertical: false),
+                                      Text(
+                                        e.name ?? '',
+                                        style: AppFontStyle.poppinsRegular
+                                            .copyWith(
+                                          fontSize: 16,
+                                          color: BaseColor.black,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                        )
-                            .toList() ??
-                            [];
-                      },
-                      child: imageGroup(
-                        (message.recieverId?.length ?? 0) <= 3
-                            ? message.recieverId ?? []
-                            : [
-                          ...?message.recieverId?.sublist(0, 3),
-                          GroupMember(
-                              name:
-                              '+ ${((message.recieverId?.length ?? 0) - 3)
-                                  .toString().split('')
-                                  .join(' ')}')
-                        ],
-                        userNameSize: 10,
-                        size: 21,
-                      ),
+                              )
+                              .toList() ??
+                          [];
+                    },
+                    child: imageGroup(
+                      (message.recieverId?.length ?? 0) <= 3
+                          ? message.recieverId ?? []
+                          : [
+                              ...?message.recieverId?.sublist(0, 3),
+                              GroupMember(
+                                  name:
+                                      '+ ${((message.recieverId?.length ?? 0) - 3).toString().split('').join(' ')}')
+                            ],
+                      userNameSize: 10,
+                      size: 21,
                     ),
+                  ),
               ],
             ),
         ],

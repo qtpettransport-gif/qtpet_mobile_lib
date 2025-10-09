@@ -135,7 +135,7 @@ class ResOrderCountWidget extends StatelessWidget {
                 right: 0,
                 top: 4.0,
                 child: Container(
-                  padding: EdgeInsets.all(4.0),
+                  padding: const EdgeInsets.all(4.0),
                   decoration: BoxDecoration(
                     color: BaseColor.orangeMain,
                     shape: BoxShape.circle,

@@ -18,7 +18,12 @@ class MyStepperData {
 }
 
 class MyStepper extends StatelessWidget {
-  const MyStepper({Key? key, required this.list, this.isReversed = true, this.subTitleBuilder, this.itemHeight = 90})
+  const MyStepper(
+      {Key? key,
+      required this.list,
+      this.isReversed = true,
+      this.subTitleBuilder,
+      this.itemHeight = 90})
       : super(key: key);
   final List<MyStepperData> list;
   final double itemHeight;
@@ -36,7 +41,8 @@ class MyStepper extends StatelessWidget {
         )
       // Icon(Icons.radio_button_on,color: BaseColors.blueMain,)
       : CircleAvatar(
-          backgroundColor: active ? BaseColor.transparent : const Color(0xFF676666),
+          backgroundColor:
+              active ? BaseColor.transparent : const Color(0xFF676666),
           radius: 10,
         );
 
@@ -75,11 +81,14 @@ class MyStepper extends StatelessWidget {
                 child: _circle(data.active),
               ),
               //don't want to show divider at last element
-              if (index != lastItemIndex) // if (index < lastItemIndex) both are same
+              if (index !=
+                  lastItemIndex) // if (index < lastItemIndex) both are same
                 Expanded(
                   child: VerticalDivider(
                     width: 1,
-                    color: dividerIsActive(index) ? BaseColor.blueMain : BaseColor.indicatorColor.withOpacity(.6),
+                    color: dividerIsActive(index)
+                        ? BaseColor.blueMain
+                        : BaseColor.indicatorColor.withValues(alpha: .6),
                   ),
                 ),
             ],
@@ -91,7 +100,9 @@ class MyStepper extends StatelessWidget {
               Text(
                 data.title ?? '',
                 style: AppFontStyle.poppinsMedium.copyWith(
-                  color: data.active ? BaseColor.blueMain : BaseColor.indicatorColor.withOpacity(.8),
+                  color: data.active
+                      ? BaseColor.blueMain
+                      : BaseColor.indicatorColor.withValues(alpha: .8),
                   fontSize: 16,
                   height: 1,
                 ),

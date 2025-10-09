@@ -46,7 +46,7 @@ class MessageModel {
         dataType: json["dataType"],
         time: json["time"] == null
             ? null
-            : DateTime.parse(json["time"])?.toLocal(),
+            : DateTime.parse(json["time"]).toLocal(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -72,7 +72,7 @@ class GroupMember {
   String? image;
   int? isSeen;
   String? email;
-  bool? IsGroupmember;
+  bool? isGroupmember;
 
   GroupMember({
     this.name,
@@ -83,7 +83,7 @@ class GroupMember {
     this.image,
     this.isSeen,
     this.email,
-    this.IsGroupmember = false,
+    this.isGroupmember = false,
   });
 
   factory GroupMember.fromRawJson(String str) =>
@@ -96,10 +96,10 @@ class GroupMember {
         userRole: json["userRole"]?.toString(),
         userId: json["userId"],
         image: json["image"],
-    number: json["number"],
+        number: json["number"],
         isSeen: json["isSeen"],
-    email: json["email"],
-    IsGroupmember: json["IsGroupmember"],
+        email: json["email"],
+        isGroupmember: json["IsGroupmember"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -109,8 +109,8 @@ class GroupMember {
         "userId": userId,
         "image": image,
         "isSeen": isSeen,
-    "email": email,
-    "IsGroupmember": IsGroupmember
+        "email": email,
+        "IsGroupmember": isGroupmember
       };
 }
 

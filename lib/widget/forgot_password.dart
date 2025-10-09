@@ -6,10 +6,6 @@ import 'package:qtpet_mobile_lib/constant/app_assets.dart';
 import 'package:qtpet_mobile_lib/qtpet_mobile_lib.dart';
 import 'package:qtpet_mobile_lib/services/localization/base_language_key.dart';
 
-import '../constant/color.dart';
-import '../constant/custom_button.dart';
-import 'common_input_field.dart';
-
 Widget forgotPasswordWidget({
   required TextEditingController emailController,
   FocusNode? emailFocus,
@@ -35,7 +31,8 @@ Widget forgotPasswordWidget({
       //     forgotPasswordStyle,
       //   ),
       // ),
-      appBar: defaultAppBar(BaseLanguageKey.forgotPassword.tr1, bgColor: BaseColor.transparent,color: BaseColor.white),
+      appBar: defaultAppBar(BaseLanguageKey.forgotPassword.tr1,
+          bgColor: BaseColor.transparent, color: BaseColor.white),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,

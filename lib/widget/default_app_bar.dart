@@ -17,6 +17,7 @@ class DefaultAppBarController extends ChangeNotifier {
     } else if (_timer?.isActive == false) {
       return 'Reconnecting...';
     }
+    return null;
   }
 
   bool get activeCall => _activeCall;
@@ -90,7 +91,8 @@ Widget availableCallWidget() {
             listenable: DefaultAppBarController.instance,
             builder: (context, _) {
               return Text(
-                DefaultAppBarController.instance.heplerText ?? _getTime(DefaultAppBarController.instance._time),
+                DefaultAppBarController.instance.heplerText ??
+                    _getTime(DefaultAppBarController.instance._time),
                 textAlign: TextAlign.start,
                 style: AppFontStyle.poppinsMedium.copyWith(
                   fontSize: 15.0,
@@ -122,7 +124,8 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? actions;
   final Widget? flexibleSpace;
 
-  const defaultAppBar(this.title, {
+  const defaultAppBar(
+    this.title, {
     Key? key,
     this.showBack = true,
     this.hideActiveCall = false,
@@ -135,7 +138,8 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.actions,
   }) : super(key: key);
 
-  bool get showActiveCall => DefaultAppBarController.instance._activeCall && !hideActiveCall;
+  bool get showActiveCall =>
+      DefaultAppBarController.instance._activeCall && !hideActiveCall;
 
   @override
   Widget build(BuildContext context) {
@@ -144,48 +148,45 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
         builder: (context, _) {
           return showActiveCall
               ? GestureDetector(
-            onTap: DefaultAppBarController.instance.onTapActiveCall,
-            child: AppBar(
-              automaticallyImplyLeading: false,
-              title: availableCallWidget(),
-              backgroundColor: BaseColor.green,
-              bottom: PreferredSize(
-                preferredSize: const Size.fromHeight(kToolbarHeight),
-                child: GestureDetector(
-                  onTap: () {
-
-                  },
-                  child: _defaultAppBar(
-                    title,
-                    bgColor: bgColor == BaseColor.transparent
-                        ? const Color(0xff4B89E0)
-                        : bgColor,
-                    titleWidget: titleWidget,
-                    flexibleSpace: flexibleSpace,
-                    color: color,
-                    showBack: showBack,
-                    actions: actions,
-                    onBackPressed: onBackPressed,
+                  onTap: DefaultAppBarController.instance.onTapActiveCall,
+                  child: AppBar(
+                    automaticallyImplyLeading: false,
+                    title: availableCallWidget(),
+                    backgroundColor: BaseColor.green,
+                    bottom: PreferredSize(
+                      preferredSize: const Size.fromHeight(kToolbarHeight),
+                      child: GestureDetector(
+                        onTap: () {},
+                        child: _defaultAppBar(
+                          title,
+                          bgColor: bgColor == BaseColor.transparent
+                              ? const Color(0xff4B89E0)
+                              : bgColor,
+                          titleWidget: titleWidget,
+                          flexibleSpace: flexibleSpace,
+                          color: color,
+                          showBack: showBack,
+                          actions: actions,
+                          onBackPressed: onBackPressed,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ),
-          )
+                )
               : _defaultAppBar(
-            title,
-            onTitleClick: onTitleClick,
-            bgColor: bgColor,
-            titleWidget: titleWidget,
-            color: color,
-            showBack: showBack,
-            flexibleSpace: flexibleSpace,
-            actions: actions,
-            onBackPressed: onBackPressed,
-          );
+                  title,
+                  onTitleClick: onTitleClick,
+                  bgColor: bgColor,
+                  titleWidget: titleWidget,
+                  color: color,
+                  showBack: showBack,
+                  flexibleSpace: flexibleSpace,
+                  actions: actions,
+                  onBackPressed: onBackPressed,
+                );
         });
   }
 
-  // TODO: implement preferredSize
   @override
   Size get preferredSize =>
       Size.fromHeight(kToolbarHeight * (showActiveCall ? 2 : 1));
@@ -236,12 +237,13 @@ class defaultAppBar extends StatelessWidget implements PreferredSizeWidget {
 
 AppBar _defaultAppBar(String title,
     {bool showBack = true,
-      Color? color,
-      Color? bgColor,
-      Widget? titleWidget, Widget? flexibleSpace,
-      Function()? onBackPressed,
-      Function()? onTitleClick,
-      List<Widget>? actions}) {
+    Color? color,
+    Color? bgColor,
+    Widget? titleWidget,
+    Widget? flexibleSpace,
+    Function()? onBackPressed,
+    Function()? onTitleClick,
+    List<Widget>? actions}) {
   return AppBar(
     elevation: 0,
     scrolledUnderElevation: 0,
@@ -252,9 +254,9 @@ AppBar _defaultAppBar(String title,
     // ),
     leading: showBack
         ? CupertinoNavigationBarBackButton(
-      color: color ?? BaseColor.black,
-      onPressed: onBackPressed,
-    )
+            color: color ?? BaseColor.black,
+            onPressed: onBackPressed,
+          )
         : null,
     // leadingWidth: 40.w,
     centerTitle: false,

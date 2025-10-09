@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:qtpet_mobile_lib/qtpet_mobile_lib.dart';
 import 'package:qtpet_mobile_lib/widget/app_loader.dart';
 export 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -20,7 +19,7 @@ class QTSmartRefresher extends StatelessWidget {
   final RefreshController refreshCtr;
   final Future Function()? onRefresh;
   final Future Function()? onLoadMore;
-  final bool showNoData, reverse,enable;
+  final bool showNoData, reverse, enable;
   final ScrollController? scrollController;
 
   @override
@@ -29,8 +28,8 @@ class QTSmartRefresher extends StatelessWidget {
       scrollController: scrollController,
       reverse: reverse,
       controller: refreshCtr,
-      enablePullUp: onLoadMore != null&&enable,
-      enablePullDown: onRefresh != null&&enable,
+      enablePullUp: onLoadMore != null && enable,
+      enablePullDown: onRefresh != null && enable,
       onRefresh: onRefresh,
       onLoading: onLoadMore,
       footer: CustomFooter(
@@ -57,7 +56,7 @@ class QTSmartRefresher extends StatelessWidget {
               );
               break;
             case LoadStatus.loading:
-            // body = const CircularProgressIndicator();
+              // body = const CircularProgressIndicator();
               body = const AppLoader();
               break;
             case LoadStatus.noMore:

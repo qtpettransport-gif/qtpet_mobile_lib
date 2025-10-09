@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:qtpet_mobile_lib/constant/app_assets.dart';
-import 'package:qtpet_mobile_lib/helper/scroll_behavior.dart';
 import 'package:qtpet_mobile_lib/qtpet_mobile_lib.dart';
 import 'package:qtpet_mobile_lib/services/localization/base_language_key.dart';
 
@@ -63,13 +62,13 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  SizedBox(height: 50),
+                  const SizedBox(height: 50),
                   infoWidget(),
-                  SizedBox(height: 50),
+                  const SizedBox(height: 50),
                   password(),
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
                   newPassword(),
-                  SizedBox(height: 50),
+                  const SizedBox(height: 50),
                   submitButton(),
                 ],
               ),
